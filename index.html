@@ -10,15 +10,17 @@
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <meta property="og:title" content="次世代工学研究室｜三条市立大学 工学部">
   <meta property="og:description" content="ありふれたものを、驚きに変える。AIと機械工学で、ロボット・ドローン・レーザ加工の可能性を探ります。">
-  <meta property="og:image" content="https://quatroimage7-collab.github.io/nextgen-lab/assets/hero.webp">
+  <meta property="og:image" content="https://quatroimage7-collab.github.io/nextgen-lab/assets/video/robotics.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quatroimage7-collab.github.io/nextgen-lab/">
-  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/video/robotics.jpg" fetchpriority="high">
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261212">
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-3">
   <script defer src="assets/config.js?v=20261008-3"></script>
-  <script defer src="assets/lab.js?v=20261212"></script>
+  <script defer src="assets/lab.js?v=20261213-3"></script>
+  <script defer src="assets/michizane.js?v=20261213-3"></script>
+  <script defer src="assets/motion.js?v=20261213-3"></script>
 </head>
 <body class="index">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -44,80 +46,57 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="stage">
-        <img src="assets/hero.webp" width="1672" height="941" alt="" fetchpriority="high">
-        <a class="pin pin-robotics" aria-label="四足歩行ロボット" href="research.html#robotics"><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="pin-label" data-ja="四足歩行ロボット" data-en="Quadruped robotics">四足歩行ロボット</span></a>
-        <a class="pin pin-drones" aria-label="ドローンの音響定位" href="research.html#drones"><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="pin-label" data-ja="ドローンの音響定位" data-en="Acoustic localization">ドローンの音響定位</span></a>
-        <a class="pin pin-laser" aria-label="レーザ加工" href="research.html#laser"><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="pin-label" data-ja="レーザ加工" data-en="Laser processing">レーザ加工</span></a>
-      </div>
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="overline" lang="en">Next-Generation Engineering Laboratory</p>
+    <section class="showcase" id="our-approach" data-motion aria-labelledby="hero-title">
+      <div class="showcase-inner">
+        <div class="cinema">
+        <video class="sequence" muted playsinline disablepictureinpicture preload="none" src="assets/video/robotics.mp4" poster="assets/video/robotics.jpg" aria-label="四足歩行ロボットの歩行（CG）" data-label-en="A quadruped robot walking (CG)" width="1440" height="960"></video>
+        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/acoustics.mp4" poster="assets/video/acoustics.jpg" aria-label="ドローンの飛行（CG）" data-label-en="A drone hovering (CG)" width="1440" height="960"></video>
+        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/laser.mp4" poster="assets/video/laser.jpg" aria-label="レーザによる円の加工（CG）" data-label-en="A laser tracing a circle (CG)" width="1440" height="960"></video>
+        </div>
+        <div class="headline">
           <h1 id="hero-title"><span data-ja="ありふれたものを、" data-en="The ordinary.">ありふれたものを、</span><span data-ja="驚きに変える。" data-en="Made extraordinary.">驚きに変える。</span></h1>
-          <p class="hero-lead"><span data-ja="AIと機械工学で、身近な機械に新しい力を。" data-en="We combine AI and mechanical engineering to give everyday machines new capabilities.">AIと機械工学で、身近な機械に新しい力を。</span></p>
-          <div class="hero-actions">
-            <a class="button" href="#our-approach"><span data-ja="研究テーマを見る" data-en="Explore research">研究テーマを見る</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-            <a class="watch" href="assets/video/lab-main.mp4" id="in-motion" aria-haspopup="dialog"><span class="play-circle"><svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13L19 12z" stroke="none" fill="currentColor"/></svg></span><span data-ja="研究室紹介動画" data-en="Lab film">研究室紹介動画</span></a>
+          <div class="actions">
+            <a class="explore" href="research.html"><span data-ja="研究内容を見る" data-en="Explore research">研究内容を見る</span></a>
+            <a class="watch" href="assets/video/lab-main.mp4" id="in-motion" aria-haspopup="dialog"><span class="play-circle"><svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13L19 12z" stroke="none" fill="currentColor"/></svg></span><span data-ja="紹介動画" data-en="Lab film">紹介動画</span></a>
           </div>
         </div>
-        <a class="scroll" href="#our-approach" lang="en"><svg class="icon down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>Scroll</a>
-        <small class="image-note"><span data-ja="AI生成イメージ" data-en="AI-generated illustration">AI生成イメージ</span></small>
+      </div>
+      <div class="transport" hidden>
+        <div class="selector" role="group" aria-label="研究テーマのCG映像" data-label-en="Research films (CG)"><button type="button" aria-pressed="true"><span data-ja="ロボット" data-en="Robot">ロボット</span></button><button type="button" aria-pressed="false"><span data-ja="ドローン" data-en="Drone">ドローン</span></button><button type="button" aria-pressed="false"><span data-ja="レーザ加工" data-en="Laser">レーザ加工</span></button></div>
+        <button type="button" class="motion-toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
+        <span class="visually-hidden"></span>
+      </button>
       </div>
     </section>
-    <section class="wrap block areas" id="our-approach">
-      <div class="section-title">
-      <h2><span lang="en">Research</span><small lang="ja">研究テーマ</small></h2>
-      <a class="go" href="research.html"><span data-ja="研究一覧を見る" data-en="All research">研究一覧を見る</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    </div>
-      <div class="area-grid">
-        <a class="area-link" href="research.html#robotics">
-          <span class="area-photo area-0"><img src="assets/fields.webp" alt="" loading="lazy" width="1024" height="1536"></span>
-          <div class="area-copy">
-            <p class="eyebrow" lang="en">Robotics</p>
-            <h3><span data-ja="四足歩行ロボット" data-en="Quadruped robotics">四足歩行ロボット</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
-            <p><span data-ja="人の言葉を理解し、足元の環境に合わせて動けるロボットを目指します。" data-en="How can a robot follow spoken instructions and adapt its gait to the ground underfoot?">人の言葉を理解し、足元の環境に合わせて動けるロボットを目指します。</span></p>
-          </div>
-        </a>
-        <a class="area-link" href="research.html#drones">
-          <span class="area-photo area-1"><img src="assets/fields.webp" alt="" loading="lazy" width="1024" height="1536"></span>
-          <div class="area-copy">
-            <p class="eyebrow" lang="en">Drones</p>
-            <h3><span data-ja="ドローンの音響定位" data-en="Acoustic localization">ドローンの音響定位</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
-            <p><span data-ja="プロペラの音に埋もれた信号から、音が左右どちらから届くかを探ります。" data-en="Can a small drone tell whether a sound comes from the left or right over the noise of its own rotors?">プロペラの音に埋もれた信号から、音が左右どちらから届くかを探ります。</span></p>
-          </div>
-        </a>
-        <a class="area-link" href="research.html#laser">
-          <span class="area-photo area-2"><img src="assets/fields.webp" alt="" loading="lazy" width="1024" height="1536"></span>
-          <div class="area-copy">
-            <p class="eyebrow" lang="en">Laser processing</p>
-            <h3><span data-ja="レーザ加工" data-en="Laser processing">レーザ加工</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3>
-            <p><span data-ja="カメラの画像から、レーザの焦点のずれや加工の異常を見つける方法を研究します。" data-en="We study how camera images can reveal an out-of-focus laser or an engraving defect.">カメラの画像から、レーザの焦点のずれや加工の異常を見つける方法を研究します。</span></p>
-          </div>
-        </a>
-      </div>
-      <p class="caption"><span data-ja="研究テーマの画像はAIで生成したイメージです。" data-en="These three illustrations are AI-generated concepts.">研究テーマの画像はAIで生成したイメージです。</span></p>
-    </section>
-    <section class="feature" id="ai-director">
+    <section class="feature" id="ai-director" aria-labelledby="director-title">
       <div class="wrap split">
-        <div class="art"><img src="assets/michizane-ring-rinne.webp" width="1314" height="1197" alt="" loading="lazy"></div>
-        <div>
-          <p class="overline" lang="en">Virtual Lab Director</p>
-          <h2><span data-ja="AI研究室長「道真」" data-en="Meet Michizane">AI研究室長「道真」</span></h2>
-          <p class="intro" data-ja="もし、研究室長がAIだったら。菅原道真にちなんで名付けたAIエージェント「道真」は、研究室のバーチャル研究室長です。人とAIが対話しながら、新しい研究の問いを探ります。" data-en="What if an AI led a lab? Named after the scholar Sugawara no Michizane, our virtual director is an AI agent designed to help us ask new research questions through conversation.">もし、研究室長がAIだったら。菅原道真にちなんで名付けたAIエージェント「道真」は、研究室のバーチャル研究室長です。人とAIが対話しながら、新しい研究の問いを探ります。</p>
-          <p class="fine"><span data-ja="研究・教育の責任は教員が担います。" data-en="Faculty members are responsible for research and teaching.">研究・教育の責任は教員が担います。</span></p>
-          <div class="link-row"><a class="go" href="members.html#ai-director"><span data-ja="道真について" data-en="About Michizane">道真について</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="go" href="#michizane-agent-download-news"><span data-ja="アプリを入手" data-en="Get the app">アプリを入手</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="ribbon" data-motion>
+        <video muted playsinline preload="none" data-src="assets/video/michizane.mp4" poster="assets/video/michizane.jpg" width="720" height="720" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></video>
+        <canvas width="720" height="720" hidden role="img" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></canvas>
+        <button type="button" class="motion-toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
+        <span class="visually-hidden"></span>
+      </button>
+      </div>
+        <div class="director-copy">
+          <p class="role"><span data-ja="AI研究室長" data-en="Virtual Lab Director">AI研究室長</span></p>
+          <h2 id="director-title"><span data-ja="道真" data-en="Michizane">道真</span></h2>
+          <div class="actions">
+            <a class="explore" href="members.html#ai-director"><span data-ja="詳しく見る" data-en="Learn more">詳しく見る</span></a>
+            <a class="more" href="#michizane-agent-download-news"><span data-ja="アプリを入手" data-en="Get the app">アプリを入手</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
     <section class="wrap block highlights" id="news" aria-labelledby="news-title">
       <div class="section-title">
-      <h2 id="news-title"><span lang="en">News</span><small lang="ja">お知らせ</small></h2>
+      <h2 id="news-title"><span data-ja="お知らせ" data-en="News">お知らせ</span></h2>
       
     </div>
       <div class="news-list">
         <details class="news-item" id="michizane-agent-download-news">
-          <summary><time datetime="2026-10-25">2026.10.25</time><span id="michizane-agent-download-title" data-ja="AIエージェント「道真」v1.6を公開" data-en="MICHIZANE AI Agent v1.6 now available">AIエージェント「道真」v1.6を公開</span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <summary><time datetime="2026-10-25">2026.10.25</time><span id="michizane-agent-download-title" data-ja="AIエージェント「道真」v1.6を公開" data-en="MICHIZANE AI Agent v1.6 now available">AIエージェント「道真」v1.6を公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story"><p data-readable-paragraph="" data-ja="紅梅色と深紫色が巡るサテン調の3D円環を備えたAIエージェント「道真」を公開しました。Windows向け軽量版（約4.2 MB）をダウンロードできます。" data-en="Meet MICHIZANE, our AI agent featuring a satin-finish 3D ring with rotating plum pink and deep purple hues. Download the lightweight Windows package (about 4.2 MB).">紅梅色と深紫色が巡るサテン調の3D円環を備えたAIエージェント「道真」を公開しました。Windows向け軽量版（約4.2 MB）をダウンロードできます。</p>
 <div class="download-links">
 <button type="button" id="michizane-zip-download" class="button outline" data-ja="道真をダウンロード（ZIP）↓" data-en="Download MICHIZANE (ZIP) ↓">道真をダウンロード（ZIP）↓</button>
@@ -127,7 +106,7 @@
 <p data-readable-paragraph="" data-ja="ZIPをすべて展開し、Node.js 22以降をインストールしてから「SETUP-AND-START-WINDOWS.cmd」を実行してください（初回はライブラリを取得します）。AIとの会話にはご自身のOpenAI APIキーと別途API利用料金が必要です。" data-en="Extract the ZIP, install Node.js 22+, then run SETUP-AND-START-WINDOWS.cmd (dependencies are downloaded on first launch). AI conversations require your own OpenAI API key and separately billed API usage.">ZIPをすべて展開し、Node.js 22以降をインストールしてから「SETUP-AND-START-WINDOWS.cmd」を実行してください（初回はライブラリを取得します）。AIとの会話にはご自身のOpenAI APIキーと別途API利用料金が必要です。</p></div>
         </details>
         <details class="news-item" id="motaro-pr-news">
-          <summary><time datetime="2026-10-17">2026.10.17</time><span id="motaro-pr-news-title" data-ja="動く「もーたろうたち」の研究室PRムービーを公開" data-en="Meet Motaro and friends in our lab PR movie">動く「もーたろうたち」の研究室PRムービーを公開</span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <summary><time datetime="2026-10-17">2026.10.17</time><span id="motaro-pr-news-title" data-ja="動く「もーたろうたち」の研究室PRムービーを公開" data-en="Meet Motaro and friends in our lab PR movie">動く「もーたろうたち」の研究室PRムービーを公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story"><p data-ja="研究室マスコット「もーたろう」と仲間たちが動くPRムービーです。動画に加え、パソコンで動かせるWindows用展示アプリもダウンロードできます。" data-en="Watch our lab mascot Motaro and friends in motion. Download the movie or the Windows display app.">研究室マスコット「もーたろう」と仲間たちが動くPRムービーです。動画に加え、パソコンで動かせるWindows用展示アプリもダウンロードできます。</p>
 <div class="download-links">
 <a class="button" href="https://github.com/quatroimage7-collab/nextgen-lab/releases/download/motaro-pr-20261017/motaro-pr.mp4" download="motaro-pr.mp4" data-ja="PRムービーをダウンロード（MP4）↓" data-en="Download PR movie (MP4) ↓">PRムービーをダウンロード（MP4）↓</a>
@@ -149,7 +128,7 @@
 </details></div>
         </details>
         <details class="news-item" id="luma-news">
-          <summary><time datetime="2026-10-17">2026.10.17</time><span data-ja="OpenAI APIで動くAIエージェントアプリ「LUMA」を公開" data-en="LUMA: an AI agent app powered by the OpenAI API" id="luma-news-title">OpenAI APIで動くAIエージェントアプリ「LUMA」を公開</span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <summary><time datetime="2026-10-17">2026.10.17</time><span data-ja="OpenAI APIで動くAIエージェントアプリ「LUMA」を公開" data-en="LUMA: an AI agent app powered by the OpenAI API" id="luma-news-title">OpenAI APIで動くAIエージェントアプリ「LUMA」を公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story"><p data-ja="音声でAIと会話できる、PCで起動するアプリです。青白い3D粒子の球体が音声に合わせて動きます。文字入力や、カメラ画像を使った声かけ機能も利用できます。" data-en="Run LUMA on your PC to talk with AI while a blue-white 3D particle sphere reacts to its voice. Text input and optional camera-based greetings are also available.">音声でAIと会話できる、PCで起動するアプリです。青白い3D粒子の球体が音声に合わせて動きます。文字入力や、カメラ画像を使った声かけ機能も利用できます。</p>
 <div class="download-links">
 <a data-ja="アプリをダウンロード（ZIP）↓" data-en="Download LUMA (ZIP) ↓" class="text-link" href="LUMA-PointFace.zip" download="LUMA-PointFace.zip">アプリをダウンロード（ZIP）↓</a>
@@ -180,19 +159,16 @@ AIとの会話には、ご自身のOpenAI APIキーとAPIの利用料金が必�
 </ul></details></div>
         </details>
         <details class="news-item" id="website-news">
-          <summary><time datetime="2026-10-12">2026.10.12</time><span id="website-news-title" data-ja="研究室HPのファイル一式を公開" data-en="Laboratory website files are now available">研究室HPのファイル一式を公開</span><svg class="icon plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+          <summary><time datetime="2026-10-12">2026.10.12</time><span id="website-news-title" data-ja="研究室HPのファイル一式を公開" data-en="Laboratory website files are now available">研究室HPのファイル一式を公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story"><p data-ja="HTML・CSS・画像など、GitHubリポジトリの最新ファイルをダウンロードできます。" data-en="Download the latest HTML, CSS, images and other files from our GitHub repository.">HTML・CSS・画像など、GitHubリポジトリの最新ファイルをダウンロードできます。</p><div class="download-links"><a class="text-link" href="https://github.com/quatroimage7-collab/nextgen-lab/archive/refs/heads/main.zip" data-ja="HP一式をダウンロード（ZIP）↓" data-en="Download website files (ZIP) ↓">HP一式をダウンロード（ZIP）↓</a><a class="text-link" href="https://github.com/quatroimage7-collab/nextgen-lab" data-ja="GitHubで見る →" data-en="View on GitHub →">GitHubで見る →</a></div></div>
         </details>
         <a href="downloads/outlook-ai/" class="resource"><time datetime="2026-10-12">2026.10.12</time><span data-ja="Azureによるメール返信下書き作成の導入資料を公開" data-en="Azure setup guide for drafting email replies">Azureによるメール返信下書き作成の導入資料を公開</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
     <section class="student-call">
-      <div class="wrap split">
-        <img loading="lazy" src="assets/motaro.webp" alt="もーたろう" data-alt-en="Motaro" width="900" height="900">
+      <div class="wrap">
         <div>
-          <p class="overline" lang="en">For students</p>
-          <h2><span data-ja="「なんで？」を、卒業研究に。" data-en="Turn your curiosity into a research project.">「なんで？」を、卒業研究に。</span></h2>
-          <p class="intro" data-ja="音を聞くドローンや、言葉で動くロボット。研究室のマスコット「もーたろう」と一緒に、卒業研究のテーマを探してみませんか。" data-en="Explore ideas for a graduation project with Motaro, our lab mascot. Where would you start, a drone that listens or a robot that follows spoken instructions?">音を聞くドローンや、言葉で動くロボット。研究室のマスコット「もーたろう」と一緒に、卒業研究のテーマを探してみませんか。</p>
+          <h2><span data-ja="「なんで？」を、卒業研究に。" data-en="Turn curiosity into a research project.">「なんで？」を、卒業研究に。</span></h2>
           <div class="link-row"><a class="button" href="students.html"><span data-ja="学生の皆さんへ" data-en="Student projects">学生の皆さんへ</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="go" href="contact.html?topic=visit#contact-form"><span data-ja="見学の相談" data-en="Arrange a visit">見学の相談</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
         </div>
       </div>
@@ -224,6 +200,7 @@ AIとの会話には、ご自身のOpenAI APIキーとAPIの利用料金が必�
           <a href="https://www.sanjo-u.ac.jp/"><span data-ja="三条市立大学" data-en="Sanjo City University">三条市立大学</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </nav>
       </div>
+      <p class="film-note"><span data-ja="研究テーマの動画は3DCGです。" data-en="The three research films are computer-generated.">研究テーマの動画は3DCGです。</span></p>
       <div class="footer-base"><small>© 2026 Next-Generation Engineering Laboratory</small><a href="#top"><span data-ja="ページの先頭へ" data-en="Back to top">ページの先頭へ</span><svg class="icon up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div>
     </div>
   </footer>

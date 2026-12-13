@@ -10,9 +10,10 @@
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261212">
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-3">
   <script defer src="assets/config.js?v=20261008-3"></script>
-  <script defer src="assets/lab.js?v=20261212"></script>
+  <script defer src="assets/lab.js?v=20261213-3"></script>
+  <script defer src="assets/motion.js?v=20261213-3"></script>
 </head>
 <body class="research">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -40,22 +41,23 @@
   <main id="main" tabindex="-1">
     <section class="page-heading">
       <div class="wrap">
-        <p class="overline" lang="en">Research</p>
         <h1><span data-ja="研究テーマ" data-en="Research areas">研究テーマ</span></h1>
-        <p class="page-lead"><span data-ja="言葉で動くロボット、音を聞き分けるドローン、焦点のずれを見つけるレーザ彫刻機。音や画像を手がかりに、機械に新しい機能を加える研究をしています。" data-en="We use sound and images to study how machines can respond to speech, adapt to different surfaces and recognize signs of faulty machining.">言葉で動くロボット、音を聞き分けるドローン、焦点のずれを見つけるレーザ彫刻機。音や画像を手がかりに、機械に新しい機能を加える研究をしています。</span></p>
+        <p class="page-lead"><span data-ja="AIと機械工学で、身近な機械に新しい力を。" data-en="We explore how AI can give everyday machines new capabilities.">AIと機械工学で、身近な機械に新しい力を。</span></p>
       </div>
     </section>
     <div class="wrap field-links"><a class="pill" href="#robotics"><span data-en="ROBOTICS" data-ja="ロボット">ロボット</span></a><a class="pill" href="#drones"><span data-en="DRONES" data-ja="ドローン">ドローン</span></a><a class="pill" href="#laser"><span data-en="LASER SYSTEMS" data-ja="レーザ彫刻機">レーザ彫刻機</span></a><a class="pill" href="#papers"><span data-ja="研究紹介・原稿" data-en="Research notes">研究紹介・原稿</span></a></div>
     <div class="wrap">
     <article class="research-detail section" id="robotics">
-    <div class="detail-title"><p class="eyebrow">01 / ROBOTICS</p><h2 data-en="Understand intent.
-Adapt to the world." data-ja="言葉を理解し、
-環境に合わせて動く。">言葉を理解し、
-環境に合わせて動く。</h2><p class="technical">Speech &amp; vision / Motion control / Embodied AI</p><figure><span class="area-photo area-0"><img src="assets/fields.webp" alt="" loading="lazy" width="1024" height="1536"></span><figcaption><span data-ja="AI生成イメージ" data-en="AI-generated illustration">AI生成イメージ</span></figcaption></figure></div>
-    <div class="detail-copy"><p class="intro-text" data-en="Turning spoken and visual information into robot actions. We connect AI perception and instruction understanding with mechanical design and control to explore more usable, adaptive robots." data-ja="音声や画像から得た情報を、ロボットの行動へ。AIによる認識・指示理解と、機構・制御の設計を結びつけ、使いやすく適応性のあるロボットを目指します。">音声や画像から得た情報を、ロボットの行動へ。AIによる認識・指示理解と、機構・制御の設計を結びつけ、使いやすく適応性のあるロボットを目指します。</p>
-    <div class="detail-line"><h3 data-en="RESEARCH QUESTION" data-ja="研究の問い">研究の問い</h3><p data-en="How can human instructions become robot actions?" data-ja="人の指示と、機械の動作をどうつなぐか。">人の指示と、機械の動作をどうつなぐか。</p></div>
-    <div class="detail-line"><h3 data-en="OUR APPROACH" data-ja="取り組み">取り組み</h3><p data-en="We explore voice-to-action interfaces for quadruped robots, how foot materials and geometry affect walking, and comparisons between simulation and hardware." data-ja="四足歩行ロボットを用いた音声指示と動作の接続、足先の材料・形状と歩行の関係、シミュレーションと実機の比較を検討します。">四足歩行ロボットを用いた音声指示と動作の接続、足先の材料・形状と歩行の関係、シミュレーションと実機の比較を検討します。</p></div>
-    <div class="detail-line"><h3 data-en="TARGET CAPABILITY" data-ja="目指す機能">目指す機能</h3><p data-en="Conversational operation and locomotion that adapts to contact conditions." data-ja="対話による操作と、接触条件に適応する歩行。">対話による操作と、接触条件に適応する歩行。</p></div></div>
+    <div class="detail-title"><figure><div class="clip" data-motion><video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/robotics.mp4" poster="assets/video/robotics.jpg" aria-label="四足歩行ロボットの歩行（CG）" data-label-en="A quadruped robot walking (CG)" width="1440" height="960"></video><button type="button" class="motion-toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
+        <span class="visually-hidden"></span>
+      </button></div><figcaption><span data-ja="研究イメージ（CG）" data-en="Concept film (CG)">研究イメージ（CG）</span></figcaption></figure></div>
+    <div class="detail-copy">
+      <p class="topic"><span data-ja="四足歩行ロボット" data-en="Quadruped robotics">四足歩行ロボット</span></p>
+      <h2><span data-ja="言葉を、動きに。" data-en="From words to motion.">言葉を、動きに。</span></h2>
+      <p class="intro-text"><span data-ja="人の声で四足歩行ロボットを動かすには、どんな仕組みが必要か。" data-en="How can a quadruped robot turn a spoken instruction into a movement?">人の声で四足歩行ロボットを動かすには、どんな仕組みが必要か。</span></p>
+      <p><span data-ja="音声や画像を使った動作の指示に取り組みます。足先の材質や形状で歩行がどう変わるかも、実機とシミュレーションで調べます。" data-en="We study how robots respond to speech and visual cues. We also compare simulations with hardware tests to see how foot shape and material affect walking.">音声や画像を使った動作の指示に取り組みます。足先の材質や形状で歩行がどう変わるかも、実機とシミュレーションで調べます。</span></p>
+    </div>
     
       <div class="demo-reel">
         <figure>
@@ -69,24 +71,28 @@ Adapt to the world." data-ja="言葉を理解し、
       </div>
     </article>
     <article class="research-detail section" id="drones">
-    <div class="detail-title"><p class="eyebrow">02 / DRONES</p><h2 data-en="Find useful signals.
-Even in noise." data-ja="騒音の中でも、
-必要な情報を捉える。">騒音の中でも、
-必要な情報を捉える。</h2><p class="technical">Acoustic sensing / Signal processing / Machine learning</p><figure><img class="acoustic" src="assets/toy-drone-direction.webp" width="1672" height="941" loading="lazy" alt="トイドローンの左右にマイクを取り付け、スピーカーの音を収録するイメージ" data-alt-en="Illustration of two microphones on a drone recording a loudspeaker"><figcaption><span data-ja="AI生成イメージ" data-en="AI-generated illustration">AI生成イメージ</span></figcaption></figure></div>
-    <div class="detail-copy"><p class="intro-text" data-en="We measure small-drone noise and acoustic signals, and study detection and recognition with AI and signal processing. Our goal is to explore new ways for drones to sense their surroundings through sound." data-ja="小型ドローンの動作音と音響信号を計測し、AI・信号処理による検出や識別を研究します。機体の周囲を音で捉える、新しいセンシング機能を考えます。">小型ドローンの動作音と音響信号を計測し、AI・信号処理による検出や識別を研究します。機体の周囲を音で捉える、新しいセンシング機能を考えます。</p>
-    <div class="detail-line"><h3 data-en="RESEARCH QUESTION" data-ja="研究の問い">研究の問い</h3><p data-en="Can useful information be recovered from propeller noise?" data-ja="プロペラの音に埋もれた情報を取り出せるか。">プロペラの音に埋もれた情報を取り出せるか。</p></div>
-    <div class="detail-line"><h3 data-en="OUR APPROACH" data-ja="取り組み">取り組み</h3><p data-en="Using microphone recordings, we evaluate recognition across motor operating conditions and noise levels, comparing signal-processing and learning methods." data-ja="マイクで収録したデータを使い、モータの動作条件や騒音レベルによる識別性能の違いを評価します。信号処理と学習手法を比較します。">マイクで収録したデータを使い、モータの動作条件や騒音レベルによる識別性能の違いを評価します。信号処理と学習手法を比較します。</p></div>
-    <div class="detail-line"><h3 data-en="TARGET CAPABILITY" data-ja="目指す機能">目指す機能</h3><p data-en="Acoustic sensing that remains useful in noisy operating environments." data-ja="騒音環境でも情報を捉える音響センシング。">騒音環境でも情報を捉える音響センシング。</p></div></div>
+    <div class="detail-title"><figure><div class="clip" data-motion><video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/acoustics.mp4" poster="assets/video/acoustics.jpg" aria-label="ドローンの飛行（CG）" data-label-en="A drone hovering (CG)" width="1440" height="960"></video><button type="button" class="motion-toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
+        <span class="visually-hidden"></span>
+      </button></div><figcaption><span data-ja="研究イメージ（CG）" data-en="Concept film (CG)">研究イメージ（CG）</span></figcaption></figure></div>
+    <div class="detail-copy">
+      <p class="topic"><span data-ja="ドローンの音響定位" data-en="Drone acoustics">ドローンの音響定位</span></p>
+      <h2><span data-ja="音は、どちらから。" data-en="Which way is the sound coming from?">音は、どちらから。</span></h2>
+      <p class="intro-text"><span data-ja="プロペラの音に埋もれても、音が左右どちらから届いたかを見分けられるか。" data-en="Can a drone tell whether a sound comes from the left or the right over the noise of its own propellers?">プロペラの音に埋もれても、音が左右どちらから届いたかを見分けられるか。</span></p>
+      <p><span data-ja="左右のマイクで音を記録し、モータの回転や騒音の大きさによって、信号処理や機械学習の精度がどう変わるかを調べます。" data-en="We compare signal processing and machine learning on recordings from two microphones, varying the motor speed and noise level.">左右のマイクで音を記録し、モータの回転や騒音の大きさによって、信号処理や機械学習の精度がどう変わるかを調べます。</span></p>
+    </div>
     </article>
     <article class="research-detail section" id="laser">
-    <div class="detail-title"><p class="eyebrow">03 / LASER SYSTEMS</p><h2 data-en="Observe the process.
-Improve the conditions." data-ja="加工の状態を見て、
-よりよい条件へ。">加工の状態を見て、
-よりよい条件へ。</h2><p class="technical">Image measurement / Focus estimation / Process assistance</p><figure><span class="area-photo area-2"><img src="assets/fields.webp" alt="" loading="lazy" width="1024" height="1536"></span><figcaption><span data-ja="AI生成イメージ" data-en="AI-generated illustration">AI生成イメージ</span></figcaption></figure></div>
-    <div class="detail-copy"><p class="intro-text" data-en="We estimate laser focus from images and extract information that supports processing decisions. AI and image measurement help us explore smarter laser engraving systems with assisted setup and parameter selection." data-ja="画像からレーザの焦点状態を推定し、加工の判断を支える情報を取り出します。AIと画像計測を組み合わせ、調整や条件選定を支援するレーザ彫刻機の高機能化を目指します。">画像からレーザの焦点状態を推定し、加工の判断を支える情報を取り出します。AIと画像計測を組み合わせ、調整や条件選定を支援するレーザ彫刻機の高機能化を目指します。</p>
-    <div class="detail-line"><h3 data-en="RESEARCH QUESTION" data-ja="研究の問い">研究の問い</h3><p data-en="Can images support better processing decisions?" data-ja="画像から、加工に必要な判断を支援できるか。">画像から、加工に必要な判断を支援できるか。</p></div>
-    <div class="detail-line"><h3 data-en="OUR APPROACH" data-ja="取り組み">取り組み</h3><p data-en="We classify focus states using features such as image sharpness and laser-spot separation, and investigate how measurements can support processing setup." data-ja="画像の鮮明さやレーザ点の間隔などの特徴量を用い、焦点状態を分類します。計測結果と加工条件の関係を調べ、設定支援への応用を検討します。">画像の鮮明さやレーザ点の間隔などの特徴量を用い、焦点状態を分類します。計測結果と加工条件の関係を調べ、設定支援への応用を検討します。</p></div>
-    <div class="detail-line"><h3 data-en="TARGET CAPABILITY" data-ja="目指す機能">目指す機能</h3><p data-en="Intelligent assistance for focusing and processing setup." data-ja="焦点合わせと加工条件の設定を支える知能化。">焦点合わせと加工条件の設定を支える知能化。</p></div></div>
+    <div class="detail-title"><figure><div class="clip" data-motion><video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/laser.mp4" poster="assets/video/laser.jpg" aria-label="レーザによる円の加工（CG）" data-label-en="A laser tracing a circle (CG)" width="1440" height="960"></video><button type="button" class="motion-toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
+        <span class="visually-hidden"></span>
+      </button></div><figcaption><span data-ja="研究イメージ（CG）" data-en="Concept film (CG)">研究イメージ（CG）</span></figcaption></figure></div>
+    <div class="detail-copy">
+      <p class="topic"><span data-ja="レーザ加工" data-en="Laser processing">レーザ加工</span></p>
+      <h2><span data-ja="焦点のずれを、画像から。" data-en="Reading focus from images.">焦点のずれを、画像から。</span></h2>
+      <p class="intro-text"><span data-ja="カメラで撮った画像から、レーザの焦点が合っているかを判断できるか。" data-en="Can a camera tell when a laser is in focus?">カメラで撮った画像から、レーザの焦点が合っているかを判断できるか。</span></p>
+      <p><span data-ja="画像の鮮明さやレーザ点の間隔を手がかりに、AIで焦点の状態を分類します。加工条件との関係を調べ、焦点合わせや設定に生かします。" data-en="We classify focus using image sharpness and the distance between laser spots. We study how these measurements can guide focusing and the choice of machining settings.">画像の鮮明さやレーザ点の間隔を手がかりに、AIで焦点の状態を分類します。加工条件との関係を調べ、焦点合わせや設定に生かします。</span></p>
+    </div>
     </article></div>
     <section class="wrap section" id="papers"><div class="section-heading"><div><p class="eyebrow">RESEARCH NOTES</p><h2 data-en="From experiments to new questions." data-ja="実験から、次の問いへ。">実験から、次の問いへ。</h2></div><p data-en="Research summaries grounded in our conference manuscripts." data-ja="学会原稿に基づく研究紹介。
 成果と課題を、原稿とともに。">学会原稿に基づく研究紹介。

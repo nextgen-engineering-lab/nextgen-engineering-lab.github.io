@@ -10,9 +10,11 @@
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261212">
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-3">
   <script defer src="assets/config.js?v=20261008-3"></script>
-  <script defer src="assets/lab.js?v=20261212"></script>
+  <script defer src="assets/lab.js?v=20261213-3"></script>
+  <script defer src="assets/michizane.js?v=20261213-3"></script>
+  <script defer src="assets/motion.js?v=20261213-3"></script>
 </head>
 <body class="members">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -40,9 +42,8 @@
   <main id="main" tabindex="-1">
     <section class="page-heading">
       <div class="wrap">
-        <p class="overline" lang="en">People</p>
         <h1><span data-ja="メンバー" data-en="Lab members">メンバー</span></h1>
-        <p class="page-lead"><span data-ja="研究・教育を担当する教員と、研究室のAIエージェント、マスコットを紹介します。" data-en="Meet our faculty member, virtual director and mascot.">研究・教育を担当する教員と、研究室のAIエージェント、マスコットを紹介します。</span></p>
+        
       </div>
     </section>
     <div class="wrap field-links"><a class="pill" href="#faculty"><span data-ja="教員" data-en="Faculty">教員</span></a><a class="pill" href="#ai-director"><span data-ja="道真" data-en="Michizane">道真</span></a><a class="pill" href="#motaro"><span data-ja="もーたろう" data-en="Motaro">もーたろう</span></a></div>
@@ -65,21 +66,21 @@
     <div class="record"><p class="record-year"><span data-ja="2026.09 — 現在" data-en="2026.09 — Present">2026.09 — 現在</span></p><div><h3 data-en="Joined Sanjo City University; current appointment" data-ja="三条市立大学 着任、現在に至る">三条市立大学 着任、現在に至る</h3></div></div></div><p class="source-note" data-en="Biography and birthplace supplied by the researcher. Current position and degree verified against researchmap." data-ja="略歴・出身地：本人提供。現職・学位：researchmap掲載情報を確認。">略歴・出身地：本人提供。現職・学位：researchmap掲載情報を確認。</p>
     </section>
     <section class="ai-director-section section" id="ai-director" aria-labelledby="ai-director-title">
- <p class="eyebrow">VIRTUAL LAB DIRECTOR</p>
- <h2 class="ai-director-title" id="ai-director-title" data-ja="研究室長は、
-AIエージェント「道真」。" data-en="Meet Michizane, our AI lab director.">研究室長は、
-AIエージェント「道真」。</h2>
- <p class="ai-director-lead" data-ja="菅原道真の学問を尊ぶ精神に着想を得たAIエージェント「道真」を、次世代工学研究室のバーチャル研究室長として迎えています。
-人とAIが共に発想し、問いを育てる研究室を目指します。" data-en="Inspired by the scholarly spirit of Sugawara no Michizane, our AI agent Michizane serves as the laboratory's virtual director—a symbol of people and AI exploring new questions together.">菅原道真の学問を尊ぶ精神に着想を得たAIエージェント「道真」を、次世代工学研究室のバーチャル研究室長として迎えています。
-人とAIが共に発想し、問いを育てる研究室を目指します。</p>
- <div class="ai-director-card"><figure class="ai-director-art"><img src="assets/michizane-ring-rinne.webp" width="1314" height="1197" loading="lazy" data-alt-en="The pink and deep purple ring of Michizane" alt="菅原道真の梅を表す紅梅色と、正一位にちなむ深紫色が巡る3D円環"/></figure>
- <div class="ai-director-info"><h3 data-ja="道真" data-en="Michizane">道真</h3>
- <p class="ai-director-role" data-ja="AIエージェント研究室長" data-en="AI Agent · Virtual Laboratory Director">AIエージェント研究室長</p>
- <p class="ai-director-desc" data-ja="知性と好奇心を象徴するAIエージェント「道真」。道真が愛した梅に由来する紅梅色と、没後に追贈された正一位の位色にちなむ深紫色。二色が巡る円環で、輪廻転生と知の継承を表現しています。
-対話と研究発想を支える存在として構想しています。" data-en="Michizane is our AI agent and a symbol of curiosity. Plum pink honors the blossoms Michizane loved, while deep purple draws on the historic color of the first court rank posthumously awarded to him. The circling colors evoke rebirth and the passing on of knowledge. Designed to inspire conversation and research.">知性と好奇心を象徴するAIエージェント「道真」。道真が愛した梅に由来する紅梅色と、没後に追贈された正一位の位色にちなむ深紫色。二色が巡る円環で、輪廻転生と知の継承を表現しています。
-対話と研究発想を支える存在として構想しています。</p>
+ <div class="ai-director-card"><figure class="ai-director-art"><div class="ribbon" data-motion>
+        <video muted playsinline preload="none" data-src="assets/video/michizane.mp4" poster="assets/video/michizane.jpg" width="720" height="720" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></video>
+        <canvas width="720" height="720" hidden role="img" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></canvas>
+        <button type="button" class="motion-toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
+        <span class="visually-hidden"></span>
+      </button>
+      </div></figure>
+ <div class="ai-director-info">
+ <p class="ai-director-role"><span data-ja="AI研究室長" data-en="Virtual Lab Director">AI研究室長</span></p>
+ <h2 id="ai-director-title"><span data-ja="道真" data-en="Michizane">道真</span></h2>
+ <p class="ai-director-desc"><span data-ja="菅原道真にちなんで名付けた、研究のアイデアを一緒に考えるAIエージェントです。" data-en="Named after the scholar Sugawara no Michizane, our AI agent helps us explore research ideas.">菅原道真にちなんで名付けた、研究のアイデアを一緒に考えるAIエージェントです。</span></p>
+ <p class="ai-director-desc"><span data-ja="道真が愛した梅の紅梅色と、正一位の位色にちなむ深紫色。円環を巡る二色は、次の世代へ受け継がれる知を表しています。" data-en="Plum pink recalls his favorite blossoms. Deep purple recalls his court rank. The two colors circle the ring as a symbol of knowledge passed down through generations.">道真が愛した梅の紅梅色と、正一位の位色にちなむ深紫色。円環を巡る二色は、次の世代へ受け継がれる知を表しています。</span></p>
  <p class="ai-director-design-sources"><span data-ja="由来の資料：" data-en="Historical sources: ">由来の資料：</span><a href="https://www.dazaifutenmangu.or.jp/about/tenjinsama-ume" target="_blank" rel="noopener noreferrer"><span data-ja="太宰府天満宮（梅）" data-en="Dazaifu Tenmangu (Plum blossoms)">太宰府天満宮（梅）</span></a> · <a href="https://www.dazaifutenmangu.or.jp/about/goyuisho" target="_blank" rel="noopener noreferrer"><span data-ja="太宰府天満宮（追贈）" data-en="Dazaifu Tenmangu (Honors)">太宰府天満宮（追贈）</span></a> · <a href="https://kyoto-kyuteibunka.or.jp/column/1/" target="_blank" rel="noopener noreferrer"><span data-ja="京都宮廷文化研究所（位色）" data-en="Kyoto Institute of Imperial Court Culture (Court colors)">京都宮廷文化研究所（位色）</span></a></p>
- <p class="ai-director-note" data-ja="※「研究室長」はバーチャルなキャラクター設定です。研究・教育、組織運営上の判断と責任は教員が担います。" data-en="Note: 'Director' is a virtual character role. Faculty retain responsibility for research, education, and laboratory decisions.">※「研究室長」はバーチャルなキャラクター設定です。研究・教育、組織運営上の判断と責任は教員が担います。</p><a class="go" href="index.html#michizane-agent-download-news"><span data-ja="道真をダウンロード" data-en="Download Michizane">道真をダウンロード</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+ <p class="ai-director-note"><span data-ja="道真はバーチャル研究室長です。研究・教育・運営の責任は教員が担います。" data-en="Michizane is a virtual director. Faculty oversee research, teaching and lab operations.">道真はバーチャル研究室長です。研究・教育・運営の責任は教員が担います。</span></p><a class="go" href="index.html#michizane-agent-download-news"><span data-ja="道真をダウンロード" data-en="Download Michizane">道真をダウンロード</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
     </section>
     </div>
     <section id="motaro" class="motaro-panel wrap section"><img alt="白衣を着て指をさす研究室マスコット、もーたろう" data-alt-en="Motaro, our lab mascot, pointing in a white lab coat" height="480" loading="lazy" src="assets/motaro.webp" width="480"/><div><p class="eyebrow">MEET MOTARO</p><h2 data-en="Start with “why?”

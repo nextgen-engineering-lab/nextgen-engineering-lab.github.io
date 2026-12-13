@@ -82,13 +82,15 @@
     search.addEventListener('input', filterRecords);
     window.addEventListener('pageshow', filterRecords);
   }
+  $$('[data-label-en]').forEach(el => { el.dataset.labelJa = el.getAttribute('aria-label'); });
   function setLanguage(language) {
+
     root.lang = language === 'en' ? 'en' : 'ja';
     $$('[data-ja]').forEach(el => { el.textContent = el.dataset[root.lang]; });
     $$('[data-alt-en]').forEach(el => { el.alt = english() ? el.dataset.altEn : el.dataset.altJa; });
+    $$('[data-label-en]').forEach(el => el.setAttribute('aria-label', english() ? el.dataset.labelEn : el.dataset.labelJa));
     langButton.querySelector('span').textContent = english() ? 'JP' : 'EN';
     langButton.setAttribute('aria-label', english() ? '日本語に切り替え' : 'Switch to English');
-    $$('.pin').forEach(a => a.setAttribute('aria-label', a.querySelector('.pin-label').textContent));
     nav.setAttribute('aria-label', english() ? 'Main navigation' : 'メインナビゲーション');
     footerNav.setAttribute('aria-label', english() ? 'Site map' : 'サイトマップ');
     document.title = english() ? enTitle + ' | ' + (cfg.labNameEn || 'Next-Generation Engineering Laboratory') : title;

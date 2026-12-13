@@ -36,4 +36,11 @@ GitHub Pages は main のルートにある HTML と assets を使用します�
 - 問い合わせの送信先とフォームの管理は [CONTACT_SETUP.md](CONTACT_SETUP.md) を参照してください。既存の送信処理は [assets/contact.js](assets/contact.js) です。外部送信を行わずに `node --test tests/contact.test.cjs` で確認できます。
 - 研究業績は各分類の `article.record` を追加・更新します。検索結果と件数は自動的に更新されます。
 - お知らせは `index.html` の `#news` 内で編集します。既存の配布リンクと記事の id は外部からの直接リンクにも使用します。道真の配布ファイルを更新する場合は、分割ファイル、ファイルサイズ、SHA-256、ファイル名を同時に見直してください。
-- 写真、動画、AI生成画像、フォントの出典は [ASSET_NOTES.md](ASSET_NOTES.md) に記載しています。研究室紹介動画は再生操作があるまで読み込みを抑えています。
+- 写真、動画、3DCG、フォントの出典は [ASSET_NOTES.md](ASSET_NOTES.md) に記載しています。研究室紹介動画は再生操作があるまで読み込みを抑えています。
+
+## 動画と道真の円環
+
+- トップの動画は無音で順番に再生します。テーマを選ぶと、その動画だけを繰り返します。動画を選んでもページは移動しません。
+- [assets/motion.js](assets/motion.js) で再生と一時停止を管理します。画面外に出たときと紹介動画の表示中は自動停止します。端末で動きを減らす設定が有効な場合は再生操作を待ちます。
+- [assets/michizane.js](assets/michizane.js) は道真 v1.6 の起動画面の円環を描画します。WebGL 2 が利用できない場合は同じ円環の MP4 に切り替わります。サイト上でマイクやカメラの権限、API キーは不要です。
+- 研究テーマの動画は [assets/video](assets/video/) にあります。差し替える場合は、同じ名前の JPG も新しい動画の先頭フレームに更新します。素材の区分は [ASSET_NOTES.md](ASSET_NOTES.md) に記載しています。
