@@ -2,21 +2,90 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const film = document.querySelector('#film');
+  const visibility = new Map();
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const entry of entries) visibility.get(entry.target)(entry.intersectionRatio);
+  }, {threshold: [0, .2, .45]});
+  let queue = Promise.resolve();
 
-  // Decorative films are silent and never navigate or receive keyboard focus.
+  // Share the connection between adjacent clips. Let the browser finish
+  // fetching the current one before starting another on the same page.
+  function enqueue(video, load) {
+    queue = queue.then(() => new Promise(resolve => {
+      const events = ['suspend', 'error', 'pause'];
+      const deadline = setTimeout(finish, 7500);
+      function finish() {
+        clearTimeout(deadline);
+        events.forEach(type => video.removeEventListener(type, finish));
+        resolve();
+      }
+      events.forEach(type => video.addEventListener(type, finish));
+      if (!load()) finish();
+    }));
+  }
+
+  // Pick a single file once. Resizing or rotating a phone must not restart the movie.
+  function source(video) {
+    const {src, mobile, lite} = video.dataset;
+    if (!lite) return src;
+    const network = navigator.connection;
+    const speed = network?.downlink || Infinity;
+    const constrained = network?.saveData || /2g|3g/.test(network?.effectiveType) || speed < 1;
+    if (constrained) return lite;
+    if (mobile) {
+      const small = matchMedia('(max-width: 1024px)').matches || video.clientWidth <= 665;
+      return small || speed < 2.5 || navigator.deviceMemory <= 2 ? mobile : src;
+    }
+    // Cards on the student page can all be playing at the same time.
+    return video.clientWidth <= 400 || speed < 2.5 ? lite : src;
+  }
+
   function install(holder) {
-    const videos = Array.from(holder.querySelectorAll('video'));
+    const video = holder.querySelector('video');
     const canvas = holder.querySelector('canvas');
-    const cycle = videos.length > 1;
-    const failed = new Set();
+    const inView = canvas ? .45 : .2;
     let visible = false;
-    let selected = 0;
     let initialized = false;
     let tick = null;
     let frame = 0;
     let last = 0;
-    const current = () => videos[selected];
+    let buffering = false;
+    let queued = false;
     const active = () => visible && !document.hidden && !film?.open && !reduced.matches;
+
+    // Keep the matching poster until a short lead is available. Some browsers
+    // defer the first media request until play(), so don't wait indefinitely.
+    function bufferStart() {
+      buffering = true;
+      const lead = video.getAttribute('src') === video.dataset.lite ? 2 : 1;
+      const deadline = setTimeout(begin, lead === 2 ? 2600 : 1600);
+      function begin() {
+        clearTimeout(deadline);
+        video.removeEventListener('progress', check);
+        video.removeEventListener('canplay', check);
+        video.removeEventListener('suspend', begin);
+        buffering = false;
+        update();
+      }
+      function check() {
+        if (video.buffered.length && video.buffered.end(0) >= lead) begin();
+      }
+      video.addEventListener('progress', check);
+      video.addEventListener('canplay', check);
+      video.addEventListener('suspend', begin);
+    }
+
+    function start() {
+      queued = false;
+      if (!active()) return false;
+      video.loop = true;
+      video.muted = true;
+      video.preload = 'auto';
+      video.src = source(video);
+      if (video.dataset.lite) bufferStart();
+      else update();
+      return true;
+    }
 
     function animate(now) {
       if (!active() || !tick) {
@@ -32,26 +101,22 @@
 
     function openRing() {
       initialized = true;
-      if (!canvas || !window.createMichizane) return;
+      if (!window.createMichizane) return;
       const fallback = () => {
         tick = null;
         canvas.hidden = true;
-        current().hidden = false;
+        video.hidden = false;
         update();
       };
       try {
         tick = window.createMichizane(holder, fallback);
-        current().hidden = true;
+        video.hidden = true;
         canvas.hidden = false;
       } catch { tick = null; }
     }
 
-    function load(video) {
-      if (!video.hasAttribute('src') && video.dataset.src) video.src = video.dataset.src;
-    }
-
     function update() {
-      if (visible && !initialized) openRing();
+      if (visible && canvas && !initialized) openRing();
       const play = active();
       if (!play || !tick) {
         cancelAnimationFrame(frame);
@@ -59,64 +124,40 @@
       } else if (!frame) {
         frame = requestAnimationFrame(animate);
       }
-      for (const video of videos) {
-        if (!play || tick || video !== current()) {
-          if (!video.paused) video.pause();
-          continue;
-        }
-        if (failed.has(video)) continue;
-        load(video);
-        video.loop = !cycle;
-        video.muted = true;
-        if (video.paused) video.play().catch(() => {
-          // When the browser forbids autoplay, retain the opening frame.
-        });
+      if (!play || tick) {
+        if (!video.paused) video.pause();
+        return;
       }
+      if (!video.hasAttribute('src')) {
+        if (queued) return;
+        if (holder.classList.contains('clip')) {
+          queued = true;
+          enqueue(video, start);
+        } else start();
+        return;
+      }
+      if (buffering) return;
+      if (video.paused) video.play().catch(() => {
+        // The poster stays visible when autoplay is disabled.
+      });
     }
 
-    function next() {
-      for (let offset = 1; offset <= videos.length; offset++) {
-        const index = (selected + offset) % videos.length;
-        if (!failed.has(videos[index])) return index;
-      }
-      return -1;
-    }
-
-    function advance() {
-      const index = next();
-      if (index < 0) return;
-      selected = index;
-      videos.forEach((video, i) => video.setAttribute('aria-hidden', String(i !== index)));
+    // Retry with the smallest rendition if the selected video cannot load or decode.
+    if (video.dataset.lite) video.addEventListener('error', () => {
+      if (video.getAttribute('src') === video.dataset.lite) return;
+      video.src = video.dataset.lite;
       update();
-    }
-
-    if (cycle) videos.forEach((video, i) => {
-      video.setAttribute('aria-hidden', String(i !== selected));
-      video.addEventListener('ended', () => {
-        if (i === selected) advance();
-      });
-      video.addEventListener('error', () => {
-        failed.add(video);
-        if (i === selected) advance();
-      });
-      video.addEventListener('timeupdate', () => {
-        if (!active() || i !== selected || navigator.connection?.saveData) return;
-        if (video.duration - video.currentTime < 1.8) {
-          const upcoming = videos[next()];
-          if (upcoming && !upcoming.hasAttribute('src')) {
-            upcoming.preload = 'auto';
-            load(upcoming);
-          }
-        }
-      });
     });
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => {
-        const entry = entries[entries.length - 1];
-        visible = entry.isIntersecting && entry.intersectionRatio >= .12;
+    if (observer) {
+      const target = canvas ? holder : video;
+      visibility.set(target, ratio => {
+        const seen = ratio >= inView;
+        if (seen === visible) return;
+        visible = seen;
         update();
-      }, {threshold: [0, .12]}).observe(holder);
+      });
+      observer.observe(target);
     } else {
       visible = true;
       update();

@@ -101,7 +101,7 @@ precision highp float;
     return [major*Math.cos(a),major*Math.sin(a),.74*r*Math.sin(b)];
   }
   function mesh() {
-    const rows=96, cols=320, tau=2*Math.PI, positions=[], elements=[];
+    const rows=48, cols=192, tau=2*Math.PI, positions=[], elements=[];
     for(let j=0;j<=rows;j++) for(let i=0;i<=cols;i++) {
       const a=tau*i/cols,b=tau*j/rows,p=point(a,b);
       const [x,y,z]=point(a+.0001,b).map((v,i)=>v-p[i]);
@@ -166,7 +166,7 @@ precision highp float;
     let yaw=0,pitch=0,phase=-.55,drag=null;
     const redraw=()=>draw(yaw,pitch,phase);
     const size=()=>{
-      const n=Math.max(1,Math.min(1024,Math.round(holder.clientWidth*Math.min(devicePixelRatio,2))));
+      const n=Math.max(1,Math.min(720,Math.round(holder.clientWidth*Math.min(devicePixelRatio,2))));
       if(canvas.width!==n) canvas.width=canvas.height=n;
       redraw();
     };

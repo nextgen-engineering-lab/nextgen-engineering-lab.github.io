@@ -10,17 +10,19 @@
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <meta property="og:title" content="次世代工学研究室｜三条市立大学 工学部">
   <meta property="og:description" content="ありふれたものを、驚きに変える。AIと機械工学で、ロボット・ドローン・レーザ加工の可能性を探ります。">
-  <meta property="og:image" content="https://quatroimage7-collab.github.io/nextgen-lab/assets/video/pupper-v3.jpg">
+  <meta property="og:image" content="https://quatroimage7-collab.github.io/nextgen-lab/assets/video/pupper-v3.jpg?v=5">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quatroimage7-collab.github.io/nextgen-lab/">
-  <link rel="preload" as="image" href="assets/video/pupper-v3.jpg" fetchpriority="high">
-  <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261213-4">
+  <link rel="preload" as="image" href="assets/video/pupper-v3.jpg?v=5" fetchpriority="high">
+  <style>
+    /* Local Noto Sans JP subset covering the home page. See assets/fonts/OFL-noto-sans-jp.txt. */
+    @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-home.woff2") format("woff2") }
+  </style>
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-5">
   <script defer src="assets/config.js?v=20261008-3"></script>
   <script defer src="assets/lab.js?v=20261213-3"></script>
-  <script defer src="assets/michizane.js?v=20261213-3"></script>
-  <script defer src="assets/motion.js?v=20261213-4"></script>
+  <script defer src="assets/michizane.js?v=20261213-5"></script>
+  <script defer src="assets/motion.js?v=20261213-5"></script>
 </head>
 <body class="index">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -49,9 +51,10 @@
     <section class="showcase" id="our-approach" data-motion aria-labelledby="hero-title">
       <div class="showcase-inner">
         <div class="cinema">
-        <video class="sequence" muted playsinline disablepictureinpicture preload="none" src="assets/video/pupper-v3.mp4" poster="assets/video/pupper-v3.jpg" aria-label="Pupper V3 の歩行（CG）" data-label-en="Pupper V3 walking (CG)" width="1440" height="960"></video>
-        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/tello.mp4" poster="assets/video/tello.jpg" aria-label="Tello の飛行（CG）" data-label-en="Tello hovering (CG)" width="1440" height="960"></video>
-        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/k1-mini.mp4" poster="assets/video/k1-mini.jpg" aria-label="LASER TREE K1 Mini のレーザ加工（CG）" data-label-en="LASER TREE K1 Mini engraving (CG)" width="1440" height="960"></video>
+          <video class="sequence" muted loop playsinline disablepictureinpicture preload="none" width="960" height="640"
+                 data-src="assets/video/showcase.mp4" data-mobile="assets/video/showcase-mobile.mp4" data-lite="assets/video/showcase-lite.mp4"
+                 poster="assets/video/pupper-v3.jpg?v=5" aria-label="Pupper V3 の歩行、Tello の飛行、LASER TREE K1 Mini のレーザ加工（CG）"
+                 data-label-en="Pupper V3 walking, Tello hovering and LASER TREE K1 Mini engraving (CG)"></video>
         </div>
         <div class="headline">
           <h1 id="hero-title"><span data-ja="ありふれたものを、" data-en="The ordinary.">ありふれたものを、</span><span data-ja="驚きに変える。" data-en="Made extraordinary.">驚きに変える。</span></h1>

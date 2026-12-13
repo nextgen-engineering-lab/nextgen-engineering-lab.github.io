@@ -382,7 +382,7 @@ summary::-webkit-details-marker { display:none }
   .site-header .book { font-size:.76rem; padding-inline:11px }
   .mast .menu-button { width:33px; margin-right:0 }
 }
-/* Three silent films. The visible frame has no navigation targets. */
+/* One continuous film with a static vignette over the video layer. */
 .showcase {
   overflow:hidden; isolation:isolate; color:#fafafa; position:relative; background:#030406;
   display:flex; align-items:center; flex-direction:column; justify-content:center;
@@ -393,15 +393,16 @@ summary::-webkit-details-marker { display:none }
 .headline h1 { font-size:clamp(2rem,4.22vw,4.62rem); font-weight:700; line-height:1.31; letter-spacing:-.055em; margin-left:-.035em }
 .headline h1 span { display:block; white-space:nowrap }
 :lang(en) .headline h1 { line-height:1.06; letter-spacing:-.055em; font-size:min(3.98vw,4.32rem) }
-.cinema { width:65%; position:absolute; right:-1.5%; top:50%; transform:translateY(-50%); aspect-ratio:1.5; pointer-events:none;
-  mask-image:radial-gradient(ellipse 51% 66% at 51% 48%,#000 54%,#000d 70%,#0003 91%,transparent 100%);
+.cinema {
+  width:65%; position:absolute; right:-1.5%; top:50%; transform:translateY(-50%);
+  aspect-ratio:1.5; pointer-events:none;
+  --vignette:radial-gradient(ellipse 51% 66% at 51% 48%,transparent 54%,#03040633 70%,#030406cc 91%,#030406 100%);
 }
-.cinema video {
-  position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0;
-  mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);
-  transition:opacity .58s ease;
+.cinema video { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.cinema::after {
+  content:""; position:absolute; inset:-1px;
+  background:var(--vignette),linear-gradient(to bottom,#030406,transparent 10%,transparent 88%,#030406);
 }
-.cinema video:first-child:not([aria-hidden]),.cinema video[aria-hidden="false"] { opacity:1 }
 .actions,.explore,.more { display:flex; align-items:center; justify-content:center }
 .actions { gap:26px; margin-top:clamp(25px,2.4vw,42px); justify-content:start }
 .actions a { font-weight:500; min-height:44px; font-size:clamp(.935rem,1.13vw,1.15rem); line-height:1.4 }
@@ -449,20 +450,16 @@ summary::-webkit-details-marker { display:none }
   .explore { padding:11px 19px }
   .feature .split { width:87%; gap:5% }
 }
-@media(min-width:791px) {
-  .cinema video:first-child { transform:scale(1.065) }
-}
 @media(max-width:790px) {
   .showcase { justify-content:start; padding:0 0 12px; min-height:0 }
   .showcase-inner { display:flex; flex-direction:column; width:100% }
   .headline { order:-1; text-align:center; margin:0; padding:clamp(36px,7svh,78px) 0 0 }
   .headline h1 { font-size:clamp(2rem,9.14vw,3.55rem); letter-spacing:-.05em; line-height:1.27; margin:0 }
-  .cinema video:first-child { transform:scale(1.055) }
   .headline h1 span:first-child:lang(ja) { padding-left:.55em }
   :lang(en) .headline h1 { font-size:clamp(1.9rem,9.35vw,3.65rem); line-height:1.09 }
   .actions { justify-content:center; margin-top:22px; gap:22px }
   .actions a { font-size:.91rem }
-  .cinema { position:relative; width:min(111%,665px); transform:none; right:auto; top:auto; margin:20px 0 14px; mask-image:radial-gradient(ellipse 48% 64%,#000 55%,#000d 76%,transparent 99%) }
+  .cinema { position:relative; width:min(111%,665px); transform:none; right:auto; top:auto; margin:20px 0 14px; --vignette:radial-gradient(ellipse 48% 64%,transparent 55%,#03040633 76%,#030406 99%) }
   .feature .split { grid-template-columns:1fr; gap:13px; padding:58px 0 44px }
   .director-copy { order:-1; min-width:0; justify-self:center }
   .director-copy .role { font-size:1.15rem }
@@ -478,9 +475,6 @@ summary::-webkit-details-marker { display:none }
 @media(max-width:355px) {
   .headline h1 { font-size:9.2vw }
   .site-header .book { padding-inline:8px }
-}
-@media(prefers-reduced-motion:reduce) {
-  .cinema video { transition:none }
 }
 @media print {
   .showcase { background:white; color:black; min-height:0 }
