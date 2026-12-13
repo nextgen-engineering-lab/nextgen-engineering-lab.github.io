@@ -96,7 +96,7 @@ precision highp float;
  }`;
 
   function point(a,b) {
-    const r=.36*(1+.035*Math.cos(3*b-2*a+.5));
+    const r=.36; // Uniform cross-section keeps both silhouettes concentric.
     const major=2.16+r*Math.cos(b);
     return [major*Math.cos(a),major*Math.sin(a),.74*r*Math.sin(b)];
   }
@@ -149,12 +149,12 @@ precision highp float;
     const phase=loc('phase'),world=loc('worldRotation'),camera=loc('cameraLocal');
     gl.clearColor(1,1,1,1);
     gl.enable(gl.DEPTH_TEST);
-    return (yaw,pitch,tint) => {
-      const c=Math.cos(yaw),s=Math.sin(yaw),m=Math.cos(pitch),n=Math.sin(pitch);
+    return (yaw,tint) => {
+      const c=Math.cos(yaw),s=Math.sin(yaw);
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix3fv(world,false,[c,n*s,-m*s, 0,m,n, s,-n*c,m*c]);
-      gl.uniform3f(camera,-12*m*s,12*n,12*m*c);
+      gl.uniformMatrix3fv(world,false,[c,0,-s, 0,1,0, s,0,c]);
+      gl.uniform3f(camera,-12*s,0,12*c);
       gl.uniform1f(phase,tint);
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
     };
@@ -163,8 +163,10 @@ precision highp float;
   window.createMichizane = (holder,onLoss) => {
     const canvas=holder.querySelector('canvas');
     const draw=renderer(canvas);
-    let yaw=0,pitch=0,phase=-.55,drag=null;
-    const redraw=()=>draw(yaw,pitch,phase);
+    // One degree of freedom: rotation about the vertical diameter.
+    const tau=2*Math.PI, rate=tau/42;
+    let yaw=0,phase=-.55,drag=null;
+    const redraw=()=>draw(yaw,phase);
     const size=()=>{
       const n=Math.max(1,Math.min(720,Math.round(holder.clientWidth*Math.min(devicePixelRatio,2))));
       if(canvas.width!==n) canvas.width=canvas.height=n;
@@ -176,20 +178,18 @@ precision highp float;
     canvas.addEventListener('webglcontextlost',()=>{ resize.disconnect(); onLoss(); },{once:true});
     canvas.addEventListener('pointerdown',e=>{
       if(!e.isPrimary || e.button!==0) return;
-      drag={x:e.clientX,y:e.clientY,yaw,pitch};
+      drag={x:e.clientX,yaw};
       canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener('pointermove',e=>{
       if(!drag || !e.isPrimary) return;
       yaw=drag.yaw+(e.clientX-drag.x)*.006;
-      pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+(e.clientY-drag.y)*.006));
       redraw();
     });
     canvas.addEventListener('lostpointercapture',()=>{drag=null;});
     return dt=>{
-      const seconds=dt*6;
-      if(!drag) yaw+=seconds*.025;
-      phase+=seconds*.045;
+      if(!drag) yaw=(yaw+dt*rate)%tau;
+      phase=(phase+dt*rate*2)%tau;
       redraw();
     };
   };
