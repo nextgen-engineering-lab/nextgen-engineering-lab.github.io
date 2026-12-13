@@ -10,17 +10,17 @@
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <meta property="og:title" content="次世代工学研究室｜三条市立大学 工学部">
   <meta property="og:description" content="ありふれたものを、驚きに変える。AIと機械工学で、ロボット・ドローン・レーザ加工の可能性を探ります。">
-  <meta property="og:image" content="https://quatroimage7-collab.github.io/nextgen-lab/assets/video/robotics.jpg">
+  <meta property="og:image" content="https://quatroimage7-collab.github.io/nextgen-lab/assets/video/pupper-v3.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://quatroimage7-collab.github.io/nextgen-lab/">
-  <link rel="preload" as="image" href="assets/video/robotics.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/video/pupper-v3.jpg" fetchpriority="high">
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261213-3">
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-4">
   <script defer src="assets/config.js?v=20261008-3"></script>
   <script defer src="assets/lab.js?v=20261213-3"></script>
   <script defer src="assets/michizane.js?v=20261213-3"></script>
-  <script defer src="assets/motion.js?v=20261213-3"></script>
+  <script defer src="assets/motion.js?v=20261213-4"></script>
 </head>
 <body class="index">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -49,35 +49,24 @@
     <section class="showcase" id="our-approach" data-motion aria-labelledby="hero-title">
       <div class="showcase-inner">
         <div class="cinema">
-        <video class="sequence" muted playsinline disablepictureinpicture preload="none" src="assets/video/robotics.mp4" poster="assets/video/robotics.jpg" aria-label="四足歩行ロボットの歩行（CG）" data-label-en="A quadruped robot walking (CG)" width="1440" height="960"></video>
-        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/acoustics.mp4" poster="assets/video/acoustics.jpg" aria-label="ドローンの飛行（CG）" data-label-en="A drone hovering (CG)" width="1440" height="960"></video>
-        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/laser.mp4" poster="assets/video/laser.jpg" aria-label="レーザによる円の加工（CG）" data-label-en="A laser tracing a circle (CG)" width="1440" height="960"></video>
+        <video class="sequence" muted playsinline disablepictureinpicture preload="none" src="assets/video/pupper-v3.mp4" poster="assets/video/pupper-v3.jpg" aria-label="Pupper V3 の歩行（CG）" data-label-en="Pupper V3 walking (CG)" width="1440" height="960"></video>
+        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/tello.mp4" poster="assets/video/tello.jpg" aria-label="Tello の飛行（CG）" data-label-en="Tello hovering (CG)" width="1440" height="960"></video>
+        <video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/k1-mini.mp4" poster="assets/video/k1-mini.jpg" aria-label="LASER TREE K1 Mini のレーザ加工（CG）" data-label-en="LASER TREE K1 Mini engraving (CG)" width="1440" height="960"></video>
         </div>
         <div class="headline">
           <h1 id="hero-title"><span data-ja="ありふれたものを、" data-en="The ordinary.">ありふれたものを、</span><span data-ja="驚きに変える。" data-en="Made extraordinary.">驚きに変える。</span></h1>
           <div class="actions">
             <a class="explore" href="research.html"><span data-ja="研究内容を見る" data-en="Explore research">研究内容を見る</span></a>
-            <a class="watch" href="assets/video/lab-main.mp4" id="in-motion" aria-haspopup="dialog"><span class="play-circle"><svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13L19 12z" stroke="none" fill="currentColor"/></svg></span><span data-ja="紹介動画" data-en="Lab film">紹介動画</span></a>
+            <a class="film-link" href="assets/video/lab-main.mp4" id="in-motion" aria-haspopup="dialog"><span data-ja="研究室紹介" data-en="Lab film">研究室紹介</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="m9 5 7 7-7 7"/></svg></a>
           </div>
         </div>
-      </div>
-      <div class="transport" hidden>
-        <div class="selector" role="group" aria-label="研究テーマのCG映像" data-label-en="Research films (CG)"><button type="button" aria-pressed="true"><span data-ja="ロボット" data-en="Robot">ロボット</span></button><button type="button" aria-pressed="false"><span data-ja="ドローン" data-en="Drone">ドローン</span></button><button type="button" aria-pressed="false"><span data-ja="レーザ加工" data-en="Laser">レーザ加工</span></button></div>
-        <button type="button" class="motion-toggle" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
-        <span class="visually-hidden"></span>
-      </button>
       </div>
     </section>
     <section class="feature" id="ai-director" aria-labelledby="director-title">
       <div class="wrap split">
         <div class="ribbon" data-motion>
-        <video muted playsinline preload="none" data-src="assets/video/michizane.mp4" poster="assets/video/michizane.jpg" width="720" height="720" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></video>
+        <video muted playsinline disablepictureinpicture preload="none" data-src="assets/video/michizane.mp4" poster="assets/video/michizane.jpg" width="720" height="720" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></video>
         <canvas width="720" height="720" hidden role="img" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></canvas>
-        <button type="button" class="motion-toggle" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M7 4Q7 2 9 3.3L21 11Q22.4 12 21 13L9 20.7Q7 22 7 20Z"/><g class="stop"><rect x="5.5" y="4" width="4.5" height="16" rx="1.6"/><rect x="14" y="4" width="4.5" height="16" rx="1.6"/></g></svg>
-        <span class="visually-hidden"></span>
-      </button>
       </div>
         <div class="director-copy">
           <p class="role"><span data-ja="AI研究室長" data-en="Virtual Lab Director">AI研究室長</span></p>
