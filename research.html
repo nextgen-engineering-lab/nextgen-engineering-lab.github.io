@@ -10,10 +10,10 @@
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261213-5">
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-6">
   <script defer src="assets/config.js?v=20261008-3"></script>
-  <script defer src="assets/lab.js?v=20261213-3"></script>
-  <script defer src="assets/motion.js?v=20261213-5"></script>
+  <script defer src="assets/lab.js?v=20261213-6"></script>
+  <script defer src="assets/motion.js?v=20261213-6"></script>
 </head>
 <body class="research">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -39,74 +39,71 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="page-heading">
-      <div class="wrap">
-        <h1><span data-ja="研究テーマ" data-en="Research areas">研究テーマ</span></h1>
-        <p class="page-lead"><span data-ja="AIと機械工学で、身近な機械に新しい力を。" data-en="We explore how AI can give everyday machines new capabilities.">AIと機械工学で、身近な機械に新しい力を。</span></p>
-        <a class="text-link papers-jump" href="#papers"><span data-ja="研究紹介・原稿" data-en="Research papers">研究紹介・原稿</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m5 9 7 7 7-7"/></svg></a>
-      </div>
-    </section>
-    <div class="wrap">
-    <article class="research-detail section" id="robotics">
-    <div class="detail-title"><figure><div class="clip" data-motion><video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/pupper-v3.mp4?v=5" data-lite="assets/video/pupper-v3-lite.mp4" poster="assets/video/pupper-v3.jpg?v=5" aria-label="Pupper V3 の歩行（CG）" data-label-en="Pupper V3 walking (CG)" width="720" height="480"></video></div><figcaption>Pupper V3 <span data-ja="（CG）" data-en="(CG)">（CG）</span></figcaption></figure></div>
-    <div class="detail-copy">
-      <p class="topic"><span data-ja="四足歩行ロボット" data-en="Quadruped robotics">四足歩行ロボット</span></p>
-      <h2><span data-ja="言葉を、動きに。" data-en="From words to motion.">言葉を、動きに。</span></h2>
-      <p class="intro-text"><span data-ja="人の声で四足歩行ロボットを動かすには、どんな仕組みが必要か。" data-en="How can a quadruped robot turn a spoken instruction into a movement?">人の声で四足歩行ロボットを動かすには、どんな仕組みが必要か。</span></p>
-      <p><span data-ja="音声や画像を使った動作の指示に取り組みます。足先の材質や形状で歩行がどう変わるかも、実機とシミュレーションで調べます。" data-en="We study how robots respond to speech and visual cues. We also compare simulations with hardware tests to see how foot shape and material affect walking.">音声や画像を使った動作の指示に取り組みます。足先の材質や形状で歩行がどう変わるかも、実機とシミュレーションで調べます。</span></p>
-    </div>
-    
-      <div class="demo-reel">
-        <figure>
-          <video controls playsinline preload="none" aria-labelledby="robot-caption" poster="assets/media/robot-poster.jpg"><source src="assets/media/robot.mp4" type="video/mp4"><source src="assets/media/robot.webm" type="video/webm"></video>
-          <figcaption id="robot-caption"><span data-ja="Pupper V3 の実機動画" data-en="Pupper V3 in the lab">Pupper V3 の実機動画</span></figcaption>
-        </figure>
-        <figure>
-          <video controls playsinline preload="none" aria-labelledby="simulation-caption" poster="assets/media/simulation-poster.jpg"><source src="assets/media/simulation.mp4" type="video/mp4"><source src="assets/media/simulation.webm" type="video/webm"></video>
-          <figcaption id="simulation-caption"><span data-ja="MuJoCoでの動作シミュレーション" data-en="Motion simulation in MuJoCo">MuJoCoでの動作シミュレーション</span></figcaption>
-        </figure>
-      </div>
-    </article>
-    <article class="research-detail section" id="drones">
-    <div class="detail-title"><figure><div class="clip" data-motion><video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/tello.mp4?v=5" data-lite="assets/video/tello-lite.mp4" poster="assets/video/tello.jpg?v=5" aria-label="Tello の飛行（CG）" data-label-en="Tello hovering (CG)" width="720" height="480"></video></div><figcaption>Tello <span data-ja="（CG）" data-en="(CG)">（CG）</span></figcaption></figure></div>
-    <div class="detail-copy">
-      <p class="topic"><span data-ja="ドローンの音響定位" data-en="Drone acoustics">ドローンの音響定位</span></p>
-      <h2><span data-ja="音は、どちらから。" data-en="Which way is the sound coming from?">音は、どちらから。</span></h2>
-      <p class="intro-text"><span data-ja="プロペラの音に埋もれても、音が左右どちらから届いたかを見分けられるか。" data-en="Can a drone tell whether a sound comes from the left or the right over the noise of its own propellers?">プロペラの音に埋もれても、音が左右どちらから届いたかを見分けられるか。</span></p>
-      <p><span data-ja="左右のマイクで音を記録し、モータの回転や騒音の大きさによって、信号処理や機械学習の精度がどう変わるかを調べます。" data-en="We compare signal processing and machine learning on recordings from two microphones, varying the motor speed and noise level.">左右のマイクで音を記録し、モータの回転や騒音の大きさによって、信号処理や機械学習の精度がどう変わるかを調べます。</span></p>
-    </div>
-    </article>
-    <article class="research-detail section" id="laser">
-    <div class="detail-title"><figure><div class="clip" data-motion><video class="sequence" muted playsinline disablepictureinpicture preload="none" data-src="assets/video/k1-mini.mp4?v=5" data-lite="assets/video/k1-mini-lite.mp4" poster="assets/video/k1-mini.jpg?v=5" aria-label="LASER TREE K1 Mini のレーザ加工（CG）" data-label-en="LASER TREE K1 Mini engraving (CG)" width="720" height="480"></video></div><figcaption>LASER TREE K1 Mini <span data-ja="（CG）" data-en="(CG)">（CG）</span></figcaption></figure></div>
-    <div class="detail-copy">
-      <p class="topic"><span data-ja="レーザ加工" data-en="Laser processing">レーザ加工</span></p>
-      <h2><span data-ja="焦点のずれを、画像から。" data-en="Reading focus from images.">焦点のずれを、画像から。</span></h2>
-      <p class="intro-text"><span data-ja="カメラで撮った画像から、レーザの焦点が合っているかを判断できるか。" data-en="Can a camera tell when a laser is in focus?">カメラで撮った画像から、レーザの焦点が合っているかを判断できるか。</span></p>
-      <p><span data-ja="画像の鮮明さやレーザ点の間隔を手がかりに、AIで焦点の状態を分類します。加工条件との関係を調べ、焦点合わせや設定に生かします。" data-en="We classify focus using image sharpness and the distance between laser spots. We study how these measurements can guide focusing and the choice of machining settings.">画像の鮮明さやレーザ点の間隔を手がかりに、AIで焦点の状態を分類します。加工条件との関係を調べ、焦点合わせや設定に生かします。</span></p>
-    </div>
-    </article></div>
-    <section class="wrap section" id="papers"><div class="section-heading"><div><p class="eyebrow">RESEARCH NOTES</p><h2 data-en="From experiments to new questions." data-ja="実験から、次の問いへ。">実験から、次の問いへ。</h2></div><p data-en="Research summaries grounded in our conference manuscripts." data-ja="学会原稿に基づく研究紹介。
-成果と課題を、原稿とともに。">学会原稿に基づく研究紹介。
-成果と課題を、原稿とともに。</p></div>
-    <div class="paper-grid">
-    <article class="paper-card"><a href="papers/drone-sound-2026.pdf" rel="noopener" target="_blank"><img alt="対話型トイドローン開発に向けたAIによる左右方向の音源判別の原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/drone-sound-2026.webp" width="420"/></a><div><p class="eyebrow">2026 / CONFERENCE PAPER</p><h3 data-en="Sound-source direction for conversational toy drones" data-ja="対話型トイドローン開発に向けたAIによる左右方向の音源判別">対話型トイドローン開発に向けたAIによる左右方向の音源判別</h3><p data-en="Stereo microphone features (MFCC differences) and an SVM are used to classify left and right sound sources. Direction recognition was possible with the motors stopped; propeller noise reduced performance." data-ja="左右のMEMSマイクで録音した音からMFCCの差を求め、SVMで音源方向を分類。
+<section class="page-heading">
+<div class="wrap">
+<h1><span data-en="Research areas" data-ja="研究テーマ">研究テーマ</span></h1>
+
+<a class="text-link papers-jump" href="#papers"><span data-en="Conference papers" data-ja="学会原稿を見る">学会原稿を見る</span><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></svg></a>
+</div>
+</section>
+<div class="wrap">
+<article class="research-detail section" id="robotics">
+<div class="detail-title"><figure><div class="clip" data-motion=""><video aria-label="四足歩行ロボットの歩行（CG）" class="sequence" data-label-en="Walking quadruped (CG)" data-lite="assets/video/pupper-v3-lite.mp4?v=6" data-src="assets/video/pupper-v3.mp4?v=6" disablepictureinpicture="" height="768" muted="" playsinline="" poster="assets/video/pupper-v3.jpg?v=6" preload="none" width="1152"></video></div><figcaption><span data-en="Lab equipment" data-ja="使用機器">使用機器</span>  Pupper V3</figcaption></figure></div>
+<div class="detail-copy">
+<p class="topic"><span data-en="Quadruped robotics" data-ja="四足歩行ロボット">四足歩行ロボット</span></p>
+<h2><span data-en="From voice to motion." data-ja="言葉を、動きに。">言葉を、動きに。</span></h2>
+<p class="intro-text"><span data-en="We study how voice commands and visual cues can guide a quadruped. We also test how the shape and material of its feet affect its gait." data-ja="音声や画像をもとに、四足歩行ロボットに動作を指示する方法を研究しています。足先の形や材質による歩き方の違いも調べます。">音声や画像をもとに、四足歩行ロボットに動作を指示する方法を研究しています。足先の形や材質による歩き方の違いも調べます。</span></p>
+
+<a class="text-link" href="#experiments"><span data-en="Compare hardware and simulation" data-ja="実機とシミュレーションを見る">実機とシミュレーションを見る</span><svg aria-hidden="true" class="icon chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div>
+
+</article>
+<article class="research-detail section" id="drones">
+<div class="detail-title"><figure><div class="clip" data-motion=""><video aria-label="小型ドローンの飛行（CG）" class="sequence" data-label-en="Hovering quadcopter (CG)" data-lite="assets/video/tello-lite.mp4?v=6" data-src="assets/video/tello.mp4?v=6" disablepictureinpicture="" height="768" muted="" playsinline="" poster="assets/video/tello.jpg?v=6" preload="none" width="1152"></video></div><figcaption><span data-en="Lab equipment" data-ja="使用機器">使用機器</span>  Tello</figcaption></figure></div>
+<div class="detail-copy">
+<p class="topic"><span data-en="Drone acoustics" data-ja="ドローンの音響定位">ドローンの音響定位</span></p>
+<h2><span data-en="Where is the sound coming from?" data-ja="音は、どちらから？">音は、どちらから？</span></h2>
+<p class="intro-text"><span data-en="Can a drone locate a voice over the noise of its propellers? We compare recordings from two microphones and measure how rotor speed affects left–right classification." data-ja="プロペラが回っていても、声の方向はわかるか。左右のマイクで音を記録し、回転数によって判別の精度がどう変わるかを調べます。">プロペラが回っていても、声の方向はわかるか。左右のマイクで音を記録し、回転数によって判別の精度がどう変わるかを調べます。</span></p>
+
+<a class="text-link" href="#paper-drone"><span data-en="Results and paper" data-ja="実験結果と原稿を見る">実験結果と原稿を見る</span><svg aria-hidden="true" class="icon chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div>
+</article>
+<article class="research-detail section" id="laser">
+<div class="detail-title"><figure><div class="clip" data-motion=""><video aria-label="レーザ彫刻機の動き（CG）" class="sequence" data-label-en="Laser engraver in motion (CG)" data-lite="assets/video/k1-mini-lite.mp4?v=6" data-src="assets/video/k1-mini.mp4?v=6" disablepictureinpicture="" height="768" muted="" playsinline="" poster="assets/video/k1-mini.jpg?v=6" preload="none" width="1152"></video></div><figcaption><span data-en="Lab equipment" data-ja="使用機器">使用機器</span>  LASER TREE K1 Mini</figcaption></figure></div>
+<div class="detail-copy">
+<p class="topic"><span data-en="Laser processing" data-ja="レーザ加工">レーザ加工</span></p>
+<h2><span data-en="Is the laser in focus?" data-ja="焦点のずれを、画像から。">焦点のずれを、画像から。</span></h2>
+<p class="intro-text"><span data-en="Before engraving, we photograph the guide laser. A classifier uses image sharpness and the spacing between laser spots to assess focus." data-ja="加工前に、ガイドレーザをカメラで撮影します。画像の鮮明さやレーザ点の間隔から、焦点が合っているかをAIで判断します。">加工前に、ガイドレーザをカメラで撮影します。画像の鮮明さやレーザ点の間隔から、焦点が合っているかをAIで判断します。</span></p>
+
+<a class="text-link" href="#paper-focus"><span data-en="Results and paper" data-ja="実験結果と原稿を見る">実験結果と原稿を見る</span><svg aria-hidden="true" class="icon chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div>
+</article><p class="motion-note"><span data-en="The lab produced these animations independently, without manufacturer endorsement." data-ja="機器の動画は研究室が制作したCGです。メーカーの公認を示すものではありません。">機器の動画は研究室が制作したCGです。メーカーの公認を示すものではありません。</span></p><section class="section experiments" id="experiments"><div class="section-heading"><div><p class="eyebrow">Pupper V3</p><h2><span data-en="Hardware and simulation" data-ja="実機とシミュレーション">実機とシミュレーション</span></h2></div></div><div class="demo-reel">
+<figure>
+<video aria-labelledby="robot-caption" controls="" playsinline="" poster="assets/media/robot-poster.jpg" preload="none"><source src="assets/media/robot.mp4" type="video/mp4"/><source src="assets/media/robot.webm" type="video/webm"/></video>
+<figcaption id="robot-caption"><span data-en="Pupper V3 in the lab" data-ja="Pupper V3 の実機動画">Pupper V3 の実機動画</span></figcaption>
+</figure>
+<figure>
+<video aria-labelledby="simulation-caption" controls="" playsinline="" poster="assets/media/simulation-poster.jpg" preload="none"><source src="assets/media/simulation.mp4" type="video/mp4"/><source src="assets/media/simulation.webm" type="video/webm"/></video>
+<figcaption id="simulation-caption"><span data-en="Motion simulation in MuJoCo" data-ja="MuJoCoでの動作シミュレーション">MuJoCoでの動作シミュレーション</span></figcaption>
+</figure>
+</div></section></div>
+<section class="wrap section" id="papers"><div class="section-heading"><div><p class="eyebrow">RESEARCH NOTES</p><h2 data-en="Conference papers" data-ja="研究紹介と学会原稿">研究紹介と学会原稿</h2></div><a class="text-link" href="publications.html"><span data-en="All publications" data-ja="研究業績の一覧">研究業績の一覧</span><svg aria-hidden="true" class="icon chevron" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"></path></svg></a></div>
+<div class="paper-grid">
+<article class="paper-card" id="paper-drone"><a href="papers/drone-sound-2026.pdf" rel="noopener" target="_blank"><img alt="対話型トイドローン開発に向けたAIによる左右方向の音源判別の原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/drone-sound-2026.webp" width="420"/></a><div><p class="eyebrow">2026  /  JSPE</p><h3 data-en="Sound-source direction for conversational toy drones" data-ja="対話型トイドローン開発に向けたAIによる左右方向の音源判別">対話型トイドローン開発に向けたAIによる左右方向の音源判別</h3><p data-en="Stereo microphone features (MFCC differences) and an SVM are used to classify left and right sound sources. Direction recognition was possible with the motors stopped; propeller noise reduced performance." data-ja="左右のMEMSマイクで録音した音からMFCCの差を求め、SVMで音源方向を分類。
 停止時の左右判別を確認し、プロペラ騒音下での性能低下を評価しました。
 飛行中の判別に向け、騒音への対処が課題です。">左右のMEMSマイクで録音した音からMFCCの差を求め、SVMで音源方向を分類。
 停止時の左右判別を確認し、プロペラ騒音下での性能低下を評価しました。
-飛行中の判別に向け、騒音への対処が課題です。</p><p class="paper-meta">佐藤　敦，前田 陽一郎<br/>2026年度精密工学会秋季大会学術講演会講演論文集，pp.446–447</p><a class="text-link" href="papers/drone-sound-2026.pdf" rel="noopener" target="_blank"><span data-ja="原稿を読む（PDF）" data-en="Read paper (PDF)">原稿を読む（PDF）</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-    </article>
-    <article class="paper-card"><a href="papers/laser-focus-2026.pdf" rel="noopener" target="_blank"><img alt="AIによる画像分類を用いたレーザ彫刻機の焦点距離判断の原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/laser-focus-2026.webp" width="420"/></a><div><p class="eyebrow">2026 / CONFERENCE PAPER</p><h3 data-en="Image-based laser focus classification" data-ja="AIによる画像分類を用いたレーザ彫刻機の焦点距離判断">AIによる画像分類を用いたレーザ彫刻機の焦点距離判断</h3><p data-en="Images of guide-laser spots are classified by focus condition. Results were not consistent across different images, highlighting the need for more data and validation of generalization." data-ja="ガイドレーザを撮影した画像から、焦点距離が許容範囲内かを分類。撮影画像を変えると推定結果が安定しない例もあり、データの拡充と汎化性能の検証を進めるための基礎研究です。">ガイドレーザを撮影した画像から、焦点距離が許容範囲内かを分類。撮影画像を変えると推定結果が安定しない例もあり、データの拡充と汎化性能の検証を進めるための基礎研究です。</p><p class="paper-meta">岡田 草太，栗林 陽成，大村 怜，佐藤　敦，前田 陽一郎<br/>2026年度精密工学会春季大会学術講演会講演論文集，pp.577–578</p><a class="text-link" href="papers/laser-focus-2026.pdf" rel="noopener" target="_blank"><span data-ja="原稿を読む（PDF）" data-en="Read paper (PDF)">原稿を読む（PDF）</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-    </article>
-    <article class="paper-card"><a href="papers/mdf-detection-2026.pdf" rel="noopener" target="_blank"><img alt="AIによる画像分類を用いたMDFのレーザ加工異常検出の試みの原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/mdf-detection-2026.webp" width="420"/></a><div><p class="eyebrow">2026 / CONFERENCE PAPER</p><h3 data-en="Image-based anomaly detection in MDF laser processing" data-ja="AIによる画像分類を用いたMDFのレーザ加工異常検出の試み">AIによる画像分類を用いたMDFのレーザ加工異常検出の試み</h3><p data-en="Images captured during and after MDF laser processing are used to explore process classification. The study examines overfitting and background-image effects as challenges for anomaly detection." data-ja="MDFの加工中・加工後の画像から、加工状態の識別を試みます。限られた学習データによる過学習や、加工部以外の画像情報の影響を検討し、焦げなどの異常検出につなげます。">MDFの加工中・加工後の画像から、加工状態の識別を試みます。限られた学習データによる過学習や、加工部以外の画像情報の影響を検討し、焦げなどの異常検出につなげます。</p><p class="paper-meta">増田 貴一，黒川 広大，佐藤　敦，前田 陽一郎<br/>2026年度精密工学会春季大会学術講演会講演論文集，pp.530–531</p><a class="text-link" href="papers/mdf-detection-2026.pdf" rel="noopener" target="_blank"><span data-ja="原稿を読む（PDF）" data-en="Read paper (PDF)">原稿を読む（PDF）</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-    </article>
-    <article class="paper-card"><a href="papers/basalt-sound-2026.pdf" rel="noopener" target="_blank"><img alt="火星移住へ向けたレーザ加工音の機械学習による2クラス分類の原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/basalt-sound-2026.webp" width="420"/></a><div><p class="eyebrow">2026 / CONFERENCE PAPER</p><h3 data-en="Classifying basalt laser-processing sounds" data-ja="火星移住へ向けたレーザ加工音の機械学習による2クラス分類">火星移住へ向けたレーザ加工音の機械学習による2クラス分類</h3><p data-en="MFCC features and an SVM are used to explore machining/non-machining classification from basalt laser-processing sounds. Low-power misclassification remains a challenge. These are terrestrial experiments, not tests in a Martian atmosphere." data-ja="玄武岩のレーザ加工音をMFCCとSVMで解析し、加工・非加工の識別を試みます。
+飛行中の判別に向け、騒音への対処が課題です。</p><p class="paper-meta">佐藤　敦，前田 陽一郎<br/>2026年度精密工学会秋季大会学術講演会講演論文集，pp.446–447</p><a class="text-link" href="papers/drone-sound-2026.pdf" rel="noopener" target="_blank"><span data-en="Read paper (PDF)" data-ja="原稿を読む（PDF）">原稿を読む（PDF）</span><svg aria-hidden="true" class="icon external" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</article>
+<article class="paper-card" id="paper-focus"><a href="papers/laser-focus-2026.pdf" rel="noopener" target="_blank"><img alt="AIによる画像分類を用いたレーザ彫刻機の焦点距離判断の原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/laser-focus-2026.webp" width="420"/></a><div><p class="eyebrow">2026  /  JSPE</p><h3 data-en="Image-based laser focus classification" data-ja="AIによる画像分類を用いたレーザ彫刻機の焦点距離判断">AIによる画像分類を用いたレーザ彫刻機の焦点距離判断</h3><p data-en="Images of guide-laser spots are classified by focus condition. Results were not consistent across different images, highlighting the need for more data and validation of generalization." data-ja="ガイドレーザを撮影した画像から、焦点距離が許容範囲内かを分類。撮影画像を変えると推定結果が安定しない例もあり、データの拡充と汎化性能の検証を進めるための基礎研究です。">ガイドレーザを撮影した画像から、焦点距離が許容範囲内かを分類。撮影画像を変えると推定結果が安定しない例もあり、データの拡充と汎化性能の検証を進めるための基礎研究です。</p><p class="paper-meta">岡田 草太，栗林 陽成，大村 怜，佐藤　敦，前田 陽一郎<br/>2026年度精密工学会春季大会学術講演会講演論文集，pp.577–578</p><a class="text-link" href="papers/laser-focus-2026.pdf" rel="noopener" target="_blank"><span data-en="Read paper (PDF)" data-ja="原稿を読む（PDF）">原稿を読む（PDF）</span><svg aria-hidden="true" class="icon external" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</article>
+<article class="paper-card" id="paper-mdf"><a href="papers/mdf-detection-2026.pdf" rel="noopener" target="_blank"><img alt="AIによる画像分類を用いたMDFのレーザ加工異常検出の試みの原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/mdf-detection-2026.webp" width="420"/></a><div><p class="eyebrow">2026  /  JSPE</p><h3 data-en="Image-based anomaly detection in MDF laser processing" data-ja="AIによる画像分類を用いたMDFのレーザ加工異常検出の試み">AIによる画像分類を用いたMDFのレーザ加工異常検出の試み</h3><p data-en="Images captured during and after MDF laser processing are used to explore process classification. The study examines overfitting and background-image effects as challenges for anomaly detection." data-ja="MDFの加工中・加工後の画像から、加工状態の識別を試みます。限られた学習データによる過学習や、加工部以外の画像情報の影響を検討し、焦げなどの異常検出につなげます。">MDFの加工中・加工後の画像から、加工状態の識別を試みます。限られた学習データによる過学習や、加工部以外の画像情報の影響を検討し、焦げなどの異常検出につなげます。</p><p class="paper-meta">増田 貴一，黒川 広大，佐藤　敦，前田 陽一郎<br/>2026年度精密工学会春季大会学術講演会講演論文集，pp.530–531</p><a class="text-link" href="papers/mdf-detection-2026.pdf" rel="noopener" target="_blank"><span data-en="Read paper (PDF)" data-ja="原稿を読む（PDF）">原稿を読む（PDF）</span><svg aria-hidden="true" class="icon external" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</article>
+<article class="paper-card" id="paper-basalt"><a href="papers/basalt-sound-2026.pdf" rel="noopener" target="_blank"><img alt="火星移住へ向けたレーザ加工音の機械学習による2クラス分類の原稿1ページ目" data-alt-en="Open the conference paper (PDF)" height="594" loading="lazy" src="assets/basalt-sound-2026.webp" width="420"/></a><div><p class="eyebrow">2026  /  JSPE</p><h3 data-en="Classifying basalt laser-processing sounds" data-ja="火星移住へ向けたレーザ加工音の機械学習による2クラス分類">火星移住へ向けたレーザ加工音の機械学習による2クラス分類</h3><p data-en="MFCC features and an SVM are used to explore machining/non-machining classification from basalt laser-processing sounds. Low-power misclassification remains a challenge. These are terrestrial experiments, not tests in a Martian atmosphere." data-ja="玄武岩のレーザ加工音をMFCCとSVMで解析し、加工・非加工の識別を試みます。
 低出力時の誤判別などを検証した、地上大気中での基礎実験です。
 火星環境での実証ではありません。">玄武岩のレーザ加工音をMFCCとSVMで解析し、加工・非加工の識別を試みます。
 低出力時の誤判別などを検証した、地上大気中での基礎実験です。
-火星環境での実証ではありません。</p><p class="paper-meta">福迫 星，鶴澤 舜平，佐藤　敦，宮城 磯治<br/>2026年度精密工学会春季大会学術講演会講演論文集，pp.575–576</p><a class="text-link" href="papers/basalt-sound-2026.pdf" rel="noopener" target="_blank"><span data-ja="原稿を読む（PDF）" data-en="Read paper (PDF)">原稿を読む（PDF）</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-    </article></div>
-    </section>
-  </main>
+火星環境での実証ではありません。</p><p class="paper-meta">福迫 星，鶴澤 舜平，佐藤　敦，宮城 磯治<br/>2026年度精密工学会春季大会学術講演会講演論文集，pp.575–576</p><a class="text-link" href="papers/basalt-sound-2026.pdf" rel="noopener" target="_blank"><span data-en="Read paper (PDF)" data-ja="原稿を読む（PDF）">原稿を読む（PDF）</span><svg aria-hidden="true" class="icon external" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+</article></div>
+</section>
+</main>
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-main">

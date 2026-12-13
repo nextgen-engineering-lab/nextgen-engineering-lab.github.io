@@ -12,7 +12,7 @@
   const menu = $('.menu-button');
   const nav = $('#site-nav');
   const search = $('#record-search');
-  const records = $$('article.record');
+  const records = $$('.publications article.record');
   const footerNav = $('.footer-nav');
   const english = () => root.lang === 'en';
   root.classList.add('enhanced');
@@ -56,26 +56,49 @@
   }));
   matchMedia('(max-width:1100px)').addEventListener('change', () => setMenu(false));
 
-  // Search stays local. Keep original authors and titles in their published language.
-  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  // Index the original citations and their search terms in both languages.
+  const normalize = text => text.normalize('NFKC').toLowerCase()
+    .replace(/レーザー/g, 'レーザ').replace(/[\s-]+/g, '');
+  const recordIndex = records.map(el => {
+    const section = el.closest('section');
+    const title = section.querySelector('h2');
+    const badge = el.querySelector('.record-badge [data-ja], .record-badge[data-ja]');
+    const authors = normalize(el.querySelector('.muted')?.textContent || '');
+    const aliases = [
+      /佐藤敦|atsushisato/.test(authors) ? '佐藤敦 Atsushi Sato' : '',
+      /夏恒|watarunatsu/.test(authors) ? '夏恒 Wataru Natsu' : ''
+    ];
+    const words = [el.textContent, el.dataset.keywords, title.dataset.ja, title.dataset.en,
+      badge?.dataset.ja, badge?.dataset.en, ...aliases];
+    return { el, text: words.filter(Boolean).map(normalize).join(' ') };
+  });
   function filterRecords() {
     if (!search) return;
-    const terms = search.value.trim().split(/\s+/).map(normalize);
+    const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     let matches = 0;
-    records.forEach(el => {
-      const haystack = normalize(el.textContent);
-      el.hidden = !terms.every(term => haystack.includes(term));
+    recordIndex.forEach(({el, text}) => {
+      el.hidden = !terms.every(term => text.includes(term));
       if (!el.hidden) matches++;
     });
-    $$('.publications main section[id]').forEach(section => {
-      section.hidden = !section.querySelector('article:not([hidden])');
+    $$('.publications .record-groups section[id]').forEach(section => {
+      const count = section.querySelectorAll('article.record:not([hidden])').length;
       const link = $('.field-links a[href="#' + section.id + '"]');
-      if (link) link.hidden = section.hidden;
+      section.hidden = !count;
+      if (link) {
+        link.hidden = !count;
+        link.querySelector('.category-count').textContent = count;
+      }
     });
     $('.field-links').hidden = !matches;
-    $('#result-count').textContent = !matches
-      ? (english() ? 'No matches. Try another keyword.' : '該当する業績がありません。別の言葉を入力してください。')
-      : english() ? matches + ' of ' + records.length + ' records' : records.length + '件中 ' + matches + '件';
+    const result = $('#result-count');
+    if (!matches) {
+      result.textContent = english() ? 'No matches. Try another keyword.' : '見つかりませんでした。別の言葉を入力してください。';
+    } else if (terms.length) {
+      result.textContent = english() ? matches + ' of ' + records.length : records.length + '件中 ' + matches + '件';
+    } else {
+      result.textContent = records.length + (english() ? ' records' : '件');
+    }
+    result.classList.toggle('no-results', !matches);
   }
   if (search) {
     $('.finder').hidden = false;
@@ -94,7 +117,7 @@
     nav.setAttribute('aria-label', english() ? 'Main navigation' : 'メインナビゲーション');
     footerNav.setAttribute('aria-label', english() ? 'Site map' : 'サイトマップ');
     document.title = english() ? enTitle + ' | ' + (cfg.labNameEn || 'Next-Generation Engineering Laboratory') : title;
-    if (search) search.placeholder = english() ? 'Search by title, author or keyword' : '題名・著者・キーワードを入力';
+    if (search) search.placeholder = english() ? 'Title, author or keyword' : '題名・著者・キーワード';
     filterRecords();
   }
   let saved;

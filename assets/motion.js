@@ -13,7 +13,7 @@
   function enqueue(video, load) {
     queue = queue.then(() => new Promise(resolve => {
       const events = ['suspend', 'error', 'pause'];
-      const deadline = setTimeout(finish, 7500);
+      const deadline = setTimeout(finish, (navigator.connection?.downlink || Infinity) < 1.25 ? 15000 : 7500);
       function finish() {
         clearTimeout(deadline);
         events.forEach(type => video.removeEventListener(type, finish));
@@ -30,14 +30,16 @@
     if (!lite) return src;
     const network = navigator.connection;
     const speed = network?.downlink || Infinity;
-    const constrained = network?.saveData || /2g|3g/.test(network?.effectiveType) || speed < 1;
-    if (constrained) return lite;
+    // Measure the rendered movie, including the extra pixels on a Retina screen.
+    const width = video.clientWidth || video.width;
+    const pixels = width * Math.min(window.devicePixelRatio || 1, 3);
+    if (network?.saveData || /2g/.test(network?.effectiveType) || speed < 1.25) return lite;
     if (mobile) {
-      const small = matchMedia('(max-width: 1024px)').matches || video.clientWidth <= 665;
-      return small || speed < 2.5 || navigator.deviceMemory <= 2 ? mobile : src;
+      if (speed < 2.45 || navigator.deviceMemory <= 2) return mobile;
+      return width >= 750 || pixels > 1380 ? src : mobile;
     }
-    // Cards on the student page can all be playing at the same time.
-    return video.clientWidth <= 400 || speed < 2.5 ? lite : src;
+    // Small cards share bandwidth. Only downsize when the extra pixels won't show.
+    return pixels < 530 || speed < 1.85 ? lite : src;
   }
 
   function install(holder) {
@@ -57,8 +59,11 @@
     // defer the first media request until play(), so don't wait indefinitely.
     function bufferStart() {
       buffering = true;
-      const lead = video.getAttribute('src') === video.dataset.lite ? 2 : 1;
-      const deadline = setTimeout(begin, lead === 2 ? 2600 : 1600);
+      const speed = navigator.connection?.downlink || Infinity;
+      // On slow links the first card also shares the connection with fonts and posters.
+      const slowCard = !video.dataset.mobile && speed < 1.25;
+      const lead = slowCard ? 3.4 : speed < 2 ? 2 : .8;
+      const deadline = setTimeout(begin, slowCard ? 6800 : speed < 2 ? 2800 : 1600);
       function begin() {
         clearTimeout(deadline);
         video.removeEventListener('progress', check);

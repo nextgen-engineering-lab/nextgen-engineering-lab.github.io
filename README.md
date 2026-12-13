@@ -34,14 +34,14 @@ GitHub Pages は main のルートにある HTML と assets を使用します�
 - 共通スタイルは [assets/lab.css](assets/lab.css)、言語・メニュー・検索・動画の処理は [assets/lab.js](assets/lab.js) です。両ファイルを更新したら各 HTML の読み込み URL のバージョンも更新します。
 - 連絡先・所在地・予約ページは [assets/config.js](assets/config.js) と各 HTML の初期表示を更新します。見学の相談には `contact.html?topic=visit#contact-form` を使います。
 - 問い合わせの送信先とフォームの管理は [CONTACT_SETUP.md](CONTACT_SETUP.md) を参照してください。既存の送信処理は [assets/contact.js](assets/contact.js) です。外部送信を行わずに `node --test tests/contact.test.cjs` で確認できます。
-- 研究業績は各分類の `article.record` を追加・更新します。検索結果と件数は自動的に更新されます。
+- 研究業績は各分類の `article.record` を追加・更新します。原題と著者はそのままに、必要に応じて日英の関連語を `data-keywords` に追加します。分類別の件数も検索に合わせて更新されます。
 - お知らせは `index.html` の `#news` 内で編集します。既存の配布リンクと記事の id は外部からの直接リンクにも使用します。道真の配布ファイルを更新する場合は、分割ファイル、ファイルサイズ、SHA-256、ファイル名を同時に見直してください。
 - 写真、動画、3DCG、フォントの出典は [ASSET_NOTES.md](ASSET_NOTES.md) に記載しています。研究室紹介動画は再生操作があるまで読み込みを抑えています。
 - トップでは初回の通信量を抑えるため、ページ内の文字に絞った `assets/fonts/noto-sans-jp-home.woff2` を使用しています。新しい文字を追加する場合はフォントの収録範囲も確認してください。
 
 ## 動画と道真の円環
 
-- トップでは Pupper V3、Tello、LASER TREE K1 Mini を1本の無音動画で順番に紹介します。17秒で一巡し、機種が変わるときの追加読み込みはありません。映像部分にリンクや選択ボタンはありません。
+- トップでは四足歩行ロボット、ドローン、レーザ加工を1本の無音動画で順番に紹介します。17秒で一巡し、機種が変わるときの追加読み込みはありません。映像部分にリンクや選択ボタンはありません。
 - [assets/motion.js](assets/motion.js) で再生と一時停止を管理します。画面外に出たときと紹介動画の表示中は自動停止します。端末で動きを減らす設定が有効な場合は、先頭のフレームを表示します。研究室紹介と実験の記録は別途、通常の動画プレーヤーで視聴できます。
 - [assets/michizane.js](assets/michizane.js) は道真 v1.6 の起動画面の円環を描画します。WebGL 2 が利用できない場合は同じ円環の MP4 に切り替わります。サイト上でマイクやカメラの権限、API キーは不要です。
-- [assets/video](assets/video/) のトップ用動画は、標準の `showcase.mp4`、スマートフォン用の `showcase-mobile.mp4`、低速回線用の `showcase-lite.mp4` です。画面サイズと取得できる場合は通信情報から1つを選びます。各テーマの動画には標準版と `-lite.mp4` があります。更新時は、各版のタイミングをそろえ、JPG を新しい動画の先頭フレームに合わせます。トップの最初のフレームには `pupper-v3.jpg` を使います。素材の区分は [ASSET_NOTES.md](ASSET_NOTES.md) に記載しています。
+- [assets/video](assets/video/) のトップ用動画は、標準の `showcase.mp4`（1620×1080）、中サイズの `showcase-mobile.mp4`（1152×768）、低速回線用の `showcase-lite.mp4`（768×512）です。動画の表示幅と画素密度、取得可能な通信情報から1つを選びます。各テーマの動画は1152×768と768×512の2種類です。更新時は、各版のタイミングをそろえ、JPG を新しい動画の先頭フレームに合わせます。トップの最初のフレームには `pupper-v3.jpg` を使います。素材の区分は [ASSET_NOTES.md](ASSET_NOTES.md) に記載しています。

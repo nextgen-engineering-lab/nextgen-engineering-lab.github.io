@@ -11,9 +11,9 @@
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
   <link rel="stylesheet" href="assets/contact.css?v=20261024-1">
-  <link rel="stylesheet" href="assets/lab.css?v=20261213-5">
+  <link rel="stylesheet" href="assets/lab.css?v=20261213-6">
   <script defer src="assets/config.js?v=20261008-3"></script>
-  <script defer src="assets/lab.js?v=20261213-3"></script>
+  <script defer src="assets/lab.js?v=20261213-6"></script>
   <script defer src="assets/contact-config.js?v=20261024-2"></script>
   <script defer src="assets/contact.js?v=20261024-1"></script>
 </head>
@@ -41,43 +41,36 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="page-heading">
-      <div class="wrap">
-        <h1><span data-ja="お問い合わせ" data-en="Get in touch">お問い合わせ</span></h1>
-        <p class="page-lead"><span data-ja="研究室見学、共同研究、技術相談を受け付けています。ご希望の日時がある方はWeb予約をご利用ください。" data-en="For visits, collaborations or technical questions, write to us below. To choose a meeting time, book online.">研究室見学、共同研究、技術相談を受け付けています。ご希望の日時がある方はWeb予約をご利用ください。</span></p><div class="link-row"><a class="button" data-booking href="https://cal.com/佐藤敦-u9lood/reservation"><span data-ja="Web予約" data-en="Book a meeting">Web予約</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-email class="go" href="mailto:sato.atsushi@sanjo-u.ac.jp">sato.atsushi@sanjo-u.ac.jp</a></div>
-      </div>
-    </section><section class="wrap inquiry-section" aria-labelledby="inquiry-title">
-
-    <div class="inquiry-intro"><p class="eyebrow">INQUIRY FORM</p><h2 id="inquiry-title"><span data-ja="ご相談内容をお聞かせください" data-en="Tell us about your inquiry">ご相談内容をお聞かせください</span></h2><p><span data-ja="研究室見学、共同研究、研究へのご質問など、お気軽にお寄せください。" data-en="We welcome inquiries about visits, collaboration and our research.">研究室見学、共同研究、研究へのご質問など、お気軽にお寄せください。</span></p></div>
-
-    <form id="contact-form" method="post" action="contact.html" aria-describedby="contact-status" novalidate>
-<p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><span data-ja="現在、フォームは受付準備中です。下記のメールアドレスをご利用ください。" data-en="This form is not accepting submissions yet. Please use the email address below.">現在、フォームは受付準備中です。下記のメールアドレスをご利用ください。</span></p>
+<section class="page-heading">
+<div class="wrap">
+<h1><span data-en="Get in touch" data-ja="お問い合わせ">お問い合わせ</span></h1>
+<p class="page-lead"><span data-en="Lab visits, joint research and technical inquiries" data-ja="研究室見学・共同研究・技術相談">研究室見学・共同研究・技術相談</span></p>
+</div>
+</section><section aria-labelledby="form-title" class="wrap inquiry-section">
+<div class="inquiry-intro"><h2 id="inquiry-title"><span data-en="Schedule a visit or meeting" data-ja="見学・相談の予約">見学・相談の予約</span></h2><p><span data-en="Choose an available time to meet with us." data-ja="ご希望の日時を選んで予約できます。">ご希望の日時を選んで予約できます。</span></p><div class="link-row"><a class="button" data-booking="" href="https://cal.com/佐藤敦-u9lood/reservation"><span data-en="Book a meeting" data-ja="Web予約">Web予約</span><svg aria-hidden="true" class="icon external" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a class="go" data-email="" href="mailto:sato.atsushi@sanjo-u.ac.jp">sato.atsushi@sanjo-u.ac.jp</a></div></div>
+<form action="contact.html" aria-describedby="contact-status" id="contact-form" method="post" novalidate=""><h2 id="form-title"><span data-en="Send an inquiry" data-ja="フォームで相談する">フォームで相談する</span></h2>
+<p aria-atomic="true" aria-live="polite" class="contact-status" id="contact-status" role="status" tabindex="-1"><span data-en="This form is not accepting submissions yet. Please use the email address below." data-ja="現在、フォームは受付準備中です。下記のメールアドレスをご利用ください。">現在、フォームは受付準備中です。下記のメールアドレスをご利用ください。</span></p>
 <noscript><p>フォームの利用にはJavaScriptが必要です。お問い合わせ先：sato.atsushi@sanjo-u.ac.jp</p></noscript>
-<fieldset id="contact-fields" disabled><legend class="contact-sr"><span data-ja="お問い合わせの入力" data-en="Inquiry details">お問い合わせの入力</span></legend><p class="contact-help"><span data-ja="「必須」の項目をご入力ください。" data-en="Please complete all required fields.">「必須」の項目をご入力ください。</span></p>
-
-    <div class="contact-grid">
-    <div class="contact-field"><label for="contact-name"><span data-ja="お名前（必須）" data-en="Name (required)">お名前（必須）</span></label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="error-name"/><p class="field-error" id="error-name"></p></div>
-    <div class="contact-field"><label for="contact-email"><span data-ja="メールアドレス（必須）" data-en="Email address (required)">メールアドレス（必須）</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="error-email"/><p class="field-error" id="error-email"></p></div></div>
-    <div class="contact-field"><label for="contact-topic"><span data-ja="お問い合わせ種別" data-en="Inquiry type">お問い合わせ種別</span></label><select id="contact-topic" name="topic"><option value="その他" data-ja="その他" data-en="Other">その他</option><option value="研究室見学" data-ja="研究室見学" data-en="Laboratory visit">研究室見学</option><option value="共同研究" data-ja="共同研究" data-en="Research collaboration">共同研究</option><option value="研究に関する質問" data-ja="研究に関する質問" data-en="Research question">研究に関する質問</option></select></div>
-    <div class="contact-field"><label for="contact-message"><span data-ja="お問い合わせ内容（必須）" data-en="Message (required)">お問い合わせ内容（必須）</span></label><textarea id="contact-message" name="message" rows="7" maxlength="5000" required aria-describedby="message-help error-message"></textarea><p class="contact-help" id="message-help"><span data-ja="5,000文字以内。機密情報や要配慮個人情報は記載しないでください。" data-en="Up to 5,000 characters. Do not include confidential or sensitive personal information.">5,000文字以内。機密情報や要配慮個人情報は記載しないでください。</span></p><p class="field-error" id="error-message"></p></div>
-
-    <div class="contact-privacy" id="contact-privacy"><h3><span data-ja="個人情報の取り扱い" data-en="Handling of personal information">個人情報の取り扱い</span></h3><p><span data-ja="入力されたお名前・メールアドレス・お問い合わせ内容は、ご相談への対応と連絡のために使用します。送信には外部サービスFormspreeを利用し、入力情報は同サービスで処理・保管され、研究室のメールアドレスに通知されます。" data-en="Your name, email address and message are used to respond to your inquiry. Submissions are processed and stored by Formspree and notified to the laboratory by email.">入力されたお名前・メールアドレス・お問い合わせ内容は、ご相談への対応と連絡のために使用します。送信には外部サービスFormspreeを利用し、入力情報は同サービスで処理・保管され、研究室のメールアドレスに通知されます。</span></p><p><a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer"><span data-ja="Formspreeのプライバシーポリシー（別タブ）" data-en="Formspree privacy policy (new tab)">Formspreeのプライバシーポリシー（別タブ）</span></a></p><p class="contact-help"><span data-ja="個人情報の取り扱いに関するお問い合わせ：sato.atsushi@sanjo-u.ac.jp" data-en="Privacy inquiries: sato.atsushi@sanjo-u.ac.jp">個人情報の取り扱いに関するお問い合わせ：sato.atsushi@sanjo-u.ac.jp</span></p></div>
-<label class="contact-consent" for="contact-consent"><input id="contact-consent" type="checkbox" name="consent" value="agreed" required aria-describedby="error-consent"/><span data-ja="上記の個人情報の取り扱いに同意します（必須）" data-en="I agree to the handling of personal information above (required)">上記の個人情報の取り扱いに同意します（必須）</span></label><p class="field-error" id="error-consent"></p>
-
-    <div class="contact-trap" aria-hidden="true"><label for="contact-website">Leave this field blank</label><input id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off"/></div>
-<button id="contact-submit" class="button cta cta-contact" type="submit" disabled><span data-ja="受付準備中" data-en="Not yet available">受付準備中</span></button></fieldset>
-<button id="contact-retry" class="button outline" type="button" hidden><span data-ja="送信状況を確認したので再入力・再送する" data-en="I have checked the submission status; allow editing and retry">送信状況を確認したので再入力・再送する</span></button>
-
-    </form>
-    </section>
-    <div class="wrap">
-    <section class="section two-col"><div><p class="eyebrow">COLLABORATION</p><h2 data-en="Research collaboration" data-ja="共同研究・技術相談">共同研究・技術相談</h2><p data-en="We welcome research inquiries on AI-enabled capabilities and improved measurement or operation, with a focus on robots, drones and laser engraving systems." data-ja="ロボット、ドローン、レーザ彫刻機を中心に、AIを用いた機能の追加や、計測・操作の改善に関する相談を受け付けます。">ロボット、ドローン、レーザ彫刻機を中心に、AIを用いた機能の追加や、計測・操作の改善に関する相談を受け付けます。</p></div>
-    <div class="contact-panel"><p class="eyebrow">NEXT-GENERATION ENGINEERING LABORATORY</p><h2 data-en="Next-Generation Engineering Laboratory" data-ja="次世代工学研究室">次世代工学研究室</h2><p><span data-ja="佐藤　敦" data-en="Atsushi Sato">佐藤　敦</span></p><p data-en="Sanjo City University" data-ja="三条市立大学">三条市立大学</p><p class="muted" data-en="Sanjo, Niigata, Japan" data-ja="新潟県三条市">新潟県三条市</p>
-    <div class="contact-address" hidden=""></div><div id="email-contact"><a class="text-link" data-email href="mailto:sato.atsushi@sanjo-u.ac.jp">sato.atsushi@sanjo-u.ac.jp</a></div></div>
-    </section>
-    <section class="section two-col"><div><h2 data-en="When contacting us" data-ja="ご相談の際に">ご相談の際に</h2></div><div><ul class="skill-list"><li><span data-en="The device or product and its current challenges" data-ja="対象の機器・製品と、現在の課題">対象の機器・製品と、現在の課題</span></li><li><span data-en="The capability or improvement you would like to explore" data-ja="追加したい機能や、改善したいこと">追加したい機能や、改善したいこと</span></li><li><span data-en="Available data, experimental resources and timing" data-ja="使えるデータ・実験環境・ご希望の時期">使えるデータ・実験環境・ご希望の時期</span></li></ul><p class="muted" data-en="Students can share their research interests or ask about a laboratory visit." data-ja="学生の方は、興味のあるテーマや見学のご希望をお知らせください。">学生の方は、興味のあるテーマや見学のご希望をお知らせください。</p></div>
-    </section></div>
-  </main>
+<fieldset disabled="" id="contact-fields"><legend class="contact-sr"><span data-en="Inquiry details" data-ja="お問い合わせの入力">お問い合わせの入力</span></legend>
+<div class="contact-grid">
+<div class="contact-field"><label for="contact-name"><span data-en="Name (required)" data-ja="お名前（必須）">お名前（必須）</span></label><input aria-describedby="error-name" autocomplete="name" id="contact-name" maxlength="100" name="name" required="" type="text"/><p class="field-error" id="error-name"></p></div>
+<div class="contact-field"><label for="contact-email"><span data-en="Email address (required)" data-ja="メールアドレス（必須）">メールアドレス（必須）</span></label><input aria-describedby="error-email" autocomplete="email" id="contact-email" maxlength="254" name="email" required="" type="email"/><p class="field-error" id="error-email"></p></div></div>
+<div class="contact-field"><label for="contact-topic"><span data-en="Inquiry type" data-ja="お問い合わせ種別">お問い合わせ種別</span></label><select id="contact-topic" name="topic"><option data-en="Other" data-ja="その他" value="その他">その他</option><option data-en="Laboratory visit" data-ja="研究室見学" value="研究室見学">研究室見学</option><option data-en="Research collaboration" data-ja="共同研究" value="共同研究">共同研究</option><option data-en="Research question" data-ja="研究に関する質問" value="研究に関する質問">研究に関する質問</option></select></div>
+<div class="contact-field"><label for="contact-message"><span data-en="Message (required)" data-ja="お問い合わせ内容（必須）">お問い合わせ内容（必須）</span></label><textarea aria-describedby="message-help error-message" id="contact-message" maxlength="5000" name="message" required="" rows="5"></textarea><p class="contact-help" id="message-help"><span data-en="Up to 5,000 characters. Do not include confidential or sensitive personal information." data-ja="5,000文字以内。機密情報や要配慮個人情報は記載しないでください。">5,000文字以内。機密情報や要配慮個人情報は記載しないでください。</span></p><p class="field-error" id="error-message"></p></div>
+<div class="contact-privacy" id="contact-privacy"><h3><span data-en="Handling of personal information" data-ja="個人情報の取り扱い">個人情報の取り扱い</span></h3><p><span data-en="Your name, email address and message are used to respond to your inquiry. Submissions are processed and stored by Formspree and notified to the laboratory by email." data-ja="入力されたお名前・メールアドレス・お問い合わせ内容は、ご相談への対応と連絡のために使用します。送信には外部サービスFormspreeを利用し、入力情報は同サービスで処理・保管され、研究室のメールアドレスに通知されます。">入力されたお名前・メールアドレス・お問い合わせ内容は、ご相談への対応と連絡のために使用します。送信には外部サービスFormspreeを利用し、入力情報は同サービスで処理・保管され、研究室のメールアドレスに通知されます。</span></p><p><a href="https://formspree.io/legal/privacy-policy/" rel="noopener noreferrer" target="_blank"><span data-en="Formspree privacy policy (new tab)" data-ja="Formspreeのプライバシーポリシー（別タブ）">Formspreeのプライバシーポリシー（別タブ）</span></a></p><p class="contact-help"><span data-en="Privacy inquiries: sato.atsushi@sanjo-u.ac.jp" data-ja="個人情報の取り扱いに関するお問い合わせ：sato.atsushi@sanjo-u.ac.jp">個人情報の取り扱いに関するお問い合わせ：sato.atsushi@sanjo-u.ac.jp</span></p></div>
+<label class="contact-consent" for="contact-consent"><input aria-describedby="error-consent" id="contact-consent" name="consent" required="" type="checkbox" value="agreed"/><span data-en="I agree to the handling of personal information above (required)" data-ja="上記の個人情報の取り扱いに同意します（必須）">上記の個人情報の取り扱いに同意します（必須）</span></label><p class="field-error" id="error-consent"></p>
+<div aria-hidden="true" class="contact-trap"><label for="contact-website">Leave this field blank</label><input autocomplete="off" id="contact-website" name="_gotcha" tabindex="-1"/></div>
+<button class="button cta cta-contact" disabled="" id="contact-submit" type="submit"><span data-en="Not yet available" data-ja="受付準備中">受付準備中</span></button></fieldset>
+<button class="button outline" hidden="" id="contact-retry" type="button"><span data-en="I have checked the submission status; allow editing and retry" data-ja="送信状況を確認したので再入力・再送する">送信状況を確認したので再入力・再送する</span></button>
+</form>
+</section>
+<div class="wrap">
+<section class="section two-col"><div><p class="eyebrow">COLLABORATION</p><h2 data-en="Research collaboration" data-ja="共同研究・技術相談">共同研究・技術相談</h2><p data-en="For inquiries about robotics, drones or laser processing, please include the following details." data-ja="ロボット、ドローン、レーザ加工のご相談は、次の内容をお知らせください。">ロボット、ドローン、レーザ加工のご相談は、次の内容をお知らせください。</p><div><ul class="skill-list"><li><span data-en="The device or product and its current challenges" data-ja="対象の機器・製品と、現在の課題">対象の機器・製品と、現在の課題</span></li><li><span data-en="The capability or improvement you would like to explore" data-ja="追加したい機能や、改善したいこと">追加したい機能や、改善したいこと</span></li><li><span data-en="Available data, experimental resources and timing" data-ja="使えるデータ・実験環境・ご希望の時期">使えるデータ・実験環境・ご希望の時期</span></li></ul><p class="muted" data-en="Students can share their research interests or ask about a laboratory visit." data-ja="学生の方は、興味のあるテーマや見学のご希望をお知らせください。">学生の方は、興味のあるテーマや見学のご希望をお知らせください。</p></div></div>
+<div class="contact-panel"><p class="eyebrow">NEXT-GENERATION ENGINEERING LABORATORY</p><h2 data-en="Next-Generation Engineering Laboratory" data-ja="次世代工学研究室">次世代工学研究室</h2><p><span data-en="Atsushi Sato" data-ja="佐藤　敦">佐藤　敦</span></p><p data-en="Sanjo City University" data-ja="三条市立大学">三条市立大学</p><p class="muted" data-en="Sanjo, Niigata, Japan" data-ja="新潟県三条市">新潟県三条市</p>
+<div class="contact-address" hidden=""></div><div id="email-contact"><a class="text-link" data-email="" href="mailto:sato.atsushi@sanjo-u.ac.jp">sato.atsushi@sanjo-u.ac.jp</a></div></div>
+</section>
+</div>
+</main>
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-main">
