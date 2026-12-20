@@ -35,8 +35,11 @@
     const pixels = width * Math.min(window.devicePixelRatio || 1, 3);
     if (network?.saveData || /2g/.test(network?.effectiveType) || speed < 1.25) return lite;
     if (mobile) {
-      if (speed < 2.45 || navigator.deviceMemory <= 2) return mobile;
-      return width >= 750 || pixels > 1380 ? src : mobile;
+      // The drone scene needs roughly twice the average bitrate. Reserve
+      // 1080p for dense displays with known headroom, even on a wide desktop.
+      if (network?.effectiveType === '3g' || navigator.deviceMemory <= 2 ||
+          navigator.hardwareConcurrency <= 2) return lite;
+      return pixels > 1380 && network?.downlink >= 4.5 ? src : mobile;
     }
     // Small cards share bandwidth. Only downsize when the extra pixels won't show.
     return pixels < 530 || speed < 1.85 ? lite : src;
@@ -61,14 +64,19 @@
       buffering = true;
       const speed = navigator.connection?.downlink || Infinity;
       // On slow links the first card also shares the connection with fonts and posters.
-      const slowCard = !video.dataset.mobile && speed < 1.25;
-      const lead = slowCard ? 3.4 : speed < 2 ? 2 : .8;
-      const deadline = setTimeout(begin, slowCard ? 6800 : speed < 2 ? 2800 : 1600);
+      const hero = !!video.dataset.mobile;
+      const slowCard = !hero && speed < 1.25;
+      const lead = hero ? 3 : slowCard ? 3.4 : speed < 2 ? 2 : .8;
+      const timeout = hero ? 2800 : slowCard ? 6800 : speed < 2 ? 2800 : 1600;
+      const deadline = setTimeout(begin, timeout);
+      // Safari can suspend after metadata alone. Check the actual lead,
+      // with a bounded fallback for browsers that require play() to load.
+      const suspended = hero ? check : begin;
       function begin() {
         clearTimeout(deadline);
         video.removeEventListener('progress', check);
         video.removeEventListener('canplay', check);
-        video.removeEventListener('suspend', begin);
+        video.removeEventListener('suspend', suspended);
         buffering = false;
         update();
       }
@@ -77,7 +85,7 @@
       }
       video.addEventListener('progress', check);
       video.addEventListener('canplay', check);
-      video.addEventListener('suspend', begin);
+      video.addEventListener('suspend', suspended);
     }
 
     function start() {
