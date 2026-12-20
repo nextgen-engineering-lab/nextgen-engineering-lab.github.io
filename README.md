@@ -1,6 +1,6 @@
 # 次世代工学研究室
 
-[三条市立大学 工学部 次世代工学研究室のWebサイト](https://quatroimage7-collab.github.io/nextgen-lab/)
+[三条市立大学 工学部 次世代工学研究室のWebサイト](https://nextgen-engineering-lab.github.io/)
 
 AIと機械工学を組み合わせ、四足歩行ロボット、ドローンの音響定位、レーザ加工を研究しています。
 
@@ -26,7 +26,7 @@ AIと機械工学を組み合わせ、四足歩行ロボット、ドローンの
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-GitHub Pages は main のルートにある HTML と assets を使用します。下層の控えフォルダーにある同名ファイルと区別してください。公開後は GitHub Actions の Pages の結果を確認します。
+GitHub Pages は main のルートにある HTML と assets を使用します。「もーたろう」の既存配布先は移行前のリポジトリの Releases を引き続き利用します。公開後は GitHub Actions の Pages の結果を確認します。
 
 ## 更新箇所
 
