@@ -2,10 +2,19 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const film = document.querySelector('#film');
+  const hero = document.querySelector('.sequence');
+  let heroInFocus = !!hero;
   const visibility = new Map();
   const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-    for (const entry of entries) visibility.get(entry.target)(entry.intersectionRatio);
-  }, {threshold: [0, .2, .45]});
+    // Resolve both sections together so the callback order cannot start WebGL early.
+    for (const entry of entries) {
+      visibility.get(entry.target).ratio = entry.intersectionRatio;
+      if (entry.target === hero) heroInFocus = entry.intersectionRatio >= .65;
+    }
+    for (const item of visibility.values()) {
+      if (item.ratio !== null) item.check(item.ratio);
+    }
+  }, {threshold: [0, .12, .2, .45, .65, .9]});
   let queue = Promise.resolve();
 
   // Share the connection between adjacent clips. Let the browser finish
@@ -113,8 +122,11 @@
     }
 
     function update() {
-      if (visible && canvas && !initialized) openRing();
+      // pageshow can arrive before the first visibility measurement.
+      // Leave the inline player's first play request alone in that case.
+      if (visible === null && !document.hidden && !film?.open && !reduced.matches) return;
       const play = active();
+      if (play && canvas && !initialized) openRing();
       if (!play || !tick) {
         cancelAnimationFrame(frame);
         frame = last = 0;
@@ -155,12 +167,15 @@
 
     if (observer) {
       const target = canvas ? holder : video;
-      visibility.set(target, ratio => {
-        const seen = ratio >= inView;
+      visibility.set(target, {ratio: null, check(ratio) {
+        // Leave a margin for slight scroll movements. Keep the ring poster
+        // while most of the hero and only part of the ring are on screen.
+        const threshold = video === hero && visible ? .12 : inView;
+        const seen = ratio >= threshold && !(canvas && heroInFocus && ratio < .9);
         if (seen === visible) return;
         visible = seen;
         update();
-      });
+      }});
       observer.observe(target);
     } else {
       visible = true;
