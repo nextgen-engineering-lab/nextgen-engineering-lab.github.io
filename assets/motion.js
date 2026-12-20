@@ -24,46 +24,24 @@
     }));
   }
 
-  // Give the homepage the full source on both desktop and mobile. When a
-  // speed estimate is unavailable, check the real preload before playing.
+  // The hero has already selected a format during HTML parsing. Reuse it
+  // when starting later, for instance after a change in motion preferences.
   function source(video) {
-    const {src, balanced, mobile, lite} = video.dataset;
-    if (!lite) return src;
+    const {initial, src, mobile, lite} = video.dataset;
+    if (initial || mobile || !lite) return initial || src;
     const network = navigator.connection;
     const speed = network?.downlink || Infinity;
     if (network?.saveData || /2g/.test(network?.effectiveType)) return lite;
-    if (mobile) {
-      if (speed < .85) return lite;
-      if (speed < 1.45) return mobile;
-      if (speed < 2.4) return balanced || mobile;
-      return src;
-    }
-    // Small cards share bandwidth. Only downsize when the extra pixels won't show.
     const width = video.clientWidth || video.width;
     const pixels = width * Math.min(window.devicePixelRatio || 1, 3);
     return pixels < 530 || speed < 1.85 ? lite : src;
-  }
-
-  // These thresholds reflect the opening two seconds of each 17s encode.
-  // Step down at most once, before the first play. Only use active downloads,
-  // since iOS may suspend preloading after fetching only the metadata.
-  function slowerSource(video, ahead) {
-    const {src, balanced, mobile, lite} = video.dataset;
-    const current = video.getAttribute('src');
-    if (video.networkState !== 2 || current === lite) return;
-    if (current === src && ahead < 2.25) {
-      if (ahead >= 1.5 && balanced) return balanced;
-      return ahead >= .9 ? mobile : lite;
-    }
-    if (current === balanced && ahead < 2.0) return ahead >= 1.35 ? mobile : lite;
-    if (current === mobile && ahead < 2.1) return lite;
   }
 
   function install(holder) {
     const video = holder.querySelector('video');
     const canvas = holder.querySelector('canvas');
     const inView = canvas ? .45 : .2;
-    let visible = false;
+    let visible = null;
     let initialized = false;
     let tick = null;
     let frame = 0;
@@ -72,49 +50,26 @@
     let queued = false;
     const active = () => visible && !document.hidden && !film?.open && !reduced.matches;
 
-    // Use native inline playback and keep the same source throughout the
-    // loop, including after a resize, rotation or return from the film dialog.
-    let stopBuffering;
-    function bufferStart(canAdapt) {
-      stopBuffering?.();
+    // Only the grid of research videos shares a prebuffer queue.
+    function bufferCard() {
       buffering = true;
-      const hero = !!video.dataset.mobile;
       const speed = navigator.connection?.downlink || Infinity;
-      const lead = hero ? 4 : speed < 1.25 ? 3.4 : speed < 2 ? 2 : .8;
-      const timeout = hero ? (canAdapt ? 1950 : 2800) :
-        speed < 1.25 ? 6800 : speed < 2 ? 2800 : 1600;
-      const deadline = setTimeout(onDeadline, timeout);
-      const suspended = hero ? check : begin;
-      function ahead() {
-        const ranges = video.buffered;
-        return ranges.length && ranges.start(0) < .1 ? ranges.end(0) : 0;
-      }
-      function clear() {
+      const lead = speed < 1.25 ? 3.4 : speed < 2 ? 2 : .8;
+      const deadline = setTimeout(begin, speed < 1.25 ? 6800 : speed < 2 ? 2800 : 1600);
+      function begin() {
         clearTimeout(deadline);
         video.removeEventListener('progress', check);
         video.removeEventListener('canplay', check);
-        video.removeEventListener('suspend', suspended);
-        stopBuffering = null;
+        video.removeEventListener('suspend', begin);
         buffering = false;
-      }
-      function begin() {
-        clear();
         update();
       }
       function check() {
-        if (ahead() >= lead) begin();
+        if (video.buffered.length && video.buffered.end(0) >= lead) begin();
       }
-      function onDeadline() {
-        const next = canAdapt && active() && slowerSource(video, ahead());
-        if (!next) return begin();
-        clear();
-        video.src = next;
-        bufferStart(false);
-      }
-      stopBuffering = clear;
       video.addEventListener('progress', check);
       video.addEventListener('canplay', check);
-      video.addEventListener('suspend', suspended);
+      video.addEventListener('suspend', begin);
     }
 
     function start() {
@@ -124,7 +79,7 @@
       video.muted = true;
       video.preload = 'auto';
       video.src = source(video);
-      if (video.dataset.lite) bufferStart(!!video.dataset.mobile);
+      if (video.dataset.lite && !video.dataset.mobile) bufferCard();
       else update();
       return true;
     }
@@ -184,14 +139,19 @@
       });
     }
 
-    // Retry with the smallest rendition if the selected video cannot load or decode.
-    if (video.dataset.lite) video.addEventListener('error', () => {
-      stopBuffering?.();
-      if (video.getAttribute('src') === video.dataset.lite) return;
-      video.src = video.dataset.lite;
-      if (video.dataset.mobile) bufferStart(false);
-      else update();
-    });
+    // Never discard a loaded prefix because the server was slow to respond.
+    // Retry only a real media error, using AVC before reducing resolution.
+    function onError() {
+      const {src, hevc, balanced, lite} = video.dataset;
+      const failed = video.getAttribute('src');
+      if (!failed || failed === lite) return;
+      video.src = failed === hevc ? src : failed === src && balanced ? balanced : lite;
+      update();
+    }
+    if (video.dataset.lite) {
+      video.addEventListener('error', onError);
+      if (video.error) onError();
+    }
 
     if (observer) {
       const target = canvas ? holder : video;
