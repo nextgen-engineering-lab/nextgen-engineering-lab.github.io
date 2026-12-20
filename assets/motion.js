@@ -24,25 +24,39 @@
     }));
   }
 
-  // Pick a single file once. Resizing or rotating a phone must not restart the movie.
+  // Give the homepage the full source on both desktop and mobile. When a
+  // speed estimate is unavailable, check the real preload before playing.
   function source(video) {
-    const {src, mobile, lite} = video.dataset;
+    const {src, balanced, mobile, lite} = video.dataset;
     if (!lite) return src;
     const network = navigator.connection;
     const speed = network?.downlink || Infinity;
-    // Measure the rendered movie, including the extra pixels on a Retina screen.
-    const width = video.clientWidth || video.width;
-    const pixels = width * Math.min(window.devicePixelRatio || 1, 3);
-    if (network?.saveData || /2g/.test(network?.effectiveType) || speed < 1.25) return lite;
+    if (network?.saveData || /2g/.test(network?.effectiveType)) return lite;
     if (mobile) {
-      // The drone scene needs roughly twice the average bitrate. Reserve
-      // 1080p for dense displays with known headroom, even on a wide desktop.
-      if (network?.effectiveType === '3g' || navigator.deviceMemory <= 2 ||
-          navigator.hardwareConcurrency <= 2) return lite;
-      return pixels > 1380 && network?.downlink >= 4.5 ? src : mobile;
+      if (speed < .85) return lite;
+      if (speed < 1.45) return mobile;
+      if (speed < 2.4) return balanced || mobile;
+      return src;
     }
     // Small cards share bandwidth. Only downsize when the extra pixels won't show.
+    const width = video.clientWidth || video.width;
+    const pixels = width * Math.min(window.devicePixelRatio || 1, 3);
     return pixels < 530 || speed < 1.85 ? lite : src;
+  }
+
+  // These thresholds reflect the opening two seconds of each 17s encode.
+  // Step down at most once, before the first play. Only use active downloads,
+  // since iOS may suspend preloading after fetching only the metadata.
+  function slowerSource(video, ahead) {
+    const {src, balanced, mobile, lite} = video.dataset;
+    const current = video.getAttribute('src');
+    if (video.networkState !== 2 || current === lite) return;
+    if (current === src && ahead < 2.25) {
+      if (ahead >= 1.5 && balanced) return balanced;
+      return ahead >= .9 ? mobile : lite;
+    }
+    if (current === balanced && ahead < 2.0) return ahead >= 1.35 ? mobile : lite;
+    if (current === mobile && ahead < 2.1) return lite;
   }
 
   function install(holder) {
@@ -58,31 +72,46 @@
     let queued = false;
     const active = () => visible && !document.hidden && !film?.open && !reduced.matches;
 
-    // Keep the matching poster until a short lead is available. Some browsers
-    // defer the first media request until play(), so don't wait indefinitely.
-    function bufferStart() {
+    // Use native inline playback and keep the same source throughout the
+    // loop, including after a resize, rotation or return from the film dialog.
+    let stopBuffering;
+    function bufferStart(canAdapt) {
+      stopBuffering?.();
       buffering = true;
-      const speed = navigator.connection?.downlink || Infinity;
-      // On slow links the first card also shares the connection with fonts and posters.
       const hero = !!video.dataset.mobile;
-      const slowCard = !hero && speed < 1.25;
-      const lead = hero ? 3 : slowCard ? 3.4 : speed < 2 ? 2 : .8;
-      const timeout = hero ? 2800 : slowCard ? 6800 : speed < 2 ? 2800 : 1600;
-      const deadline = setTimeout(begin, timeout);
-      // Safari can suspend after metadata alone. Check the actual lead,
-      // with a bounded fallback for browsers that require play() to load.
+      const speed = navigator.connection?.downlink || Infinity;
+      const lead = hero ? 4 : speed < 1.25 ? 3.4 : speed < 2 ? 2 : .8;
+      const timeout = hero ? (canAdapt ? 1950 : 2800) :
+        speed < 1.25 ? 6800 : speed < 2 ? 2800 : 1600;
+      const deadline = setTimeout(onDeadline, timeout);
       const suspended = hero ? check : begin;
-      function begin() {
+      function ahead() {
+        const ranges = video.buffered;
+        return ranges.length && ranges.start(0) < .1 ? ranges.end(0) : 0;
+      }
+      function clear() {
         clearTimeout(deadline);
         video.removeEventListener('progress', check);
         video.removeEventListener('canplay', check);
         video.removeEventListener('suspend', suspended);
+        stopBuffering = null;
         buffering = false;
+      }
+      function begin() {
+        clear();
         update();
       }
       function check() {
-        if (video.buffered.length && video.buffered.end(0) >= lead) begin();
+        if (ahead() >= lead) begin();
       }
+      function onDeadline() {
+        const next = canAdapt && active() && slowerSource(video, ahead());
+        if (!next) return begin();
+        clear();
+        video.src = next;
+        bufferStart(false);
+      }
+      stopBuffering = clear;
       video.addEventListener('progress', check);
       video.addEventListener('canplay', check);
       video.addEventListener('suspend', suspended);
@@ -95,7 +124,7 @@
       video.muted = true;
       video.preload = 'auto';
       video.src = source(video);
-      if (video.dataset.lite) bufferStart();
+      if (video.dataset.lite) bufferStart(!!video.dataset.mobile);
       else update();
       return true;
     }
@@ -157,9 +186,11 @@
 
     // Retry with the smallest rendition if the selected video cannot load or decode.
     if (video.dataset.lite) video.addEventListener('error', () => {
+      stopBuffering?.();
       if (video.getAttribute('src') === video.dataset.lite) return;
       video.src = video.dataset.lite;
-      update();
+      if (video.dataset.mobile) bufferStart(false);
+      else update();
     });
 
     if (observer) {
