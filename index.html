@@ -24,7 +24,7 @@
   }
   </script>
   <meta property="og:url" content="https://nextgen-engineering-lab.github.io/">
-  <link rel="preload" as="image" href="assets/video/showcase-cover.jpg?v=1" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/video/showcase-preview.webp?v=1" fetchpriority="high">
   <style>
     /* Local Noto Sans JP subset covering the home page. See assets/fonts/OFL-noto-sans-jp.txt. */
     @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-home.woff2?v=6") format("woff2") }
@@ -33,7 +33,7 @@
   <script defer src="assets/config.js?v=20261008-3"></script>
   <script defer src="assets/lab.js?v=20261213-6"></script>
   <script defer src="assets/michizane.js?v=20261213-9"></script>
-  <script defer src="assets/motion.js?v=20261220-2"></script>
+  <script defer src="assets/motion.js?v=20261220-3"></script>
 </head>
 <body class="index">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -62,10 +62,32 @@
     <section class="showcase" id="our-approach" data-motion aria-labelledby="hero-title">
       <div class="showcase-inner">
         <div class="cinema">
-          <video class="sequence" muted loop playsinline disablepictureinpicture preload="none" width="1620" height="1080"
-                 data-src="assets/video/showcase-hq.mp4?v=1" data-balanced="assets/video/showcase.mp4?v=9" data-mobile="assets/video/showcase-mobile.mp4?v=9" data-lite="assets/video/showcase-lite.mp4?v=9"
-                 poster="assets/video/showcase-cover.jpg?v=1" aria-label="四足歩行ロボットの旋回と会釈、ドローンの飛行、レーザ加工の研究イメージ（CG）"
+          <video class="sequence" muted loop playsinline disablepictureinpicture preload="auto" width="1620" height="1080"
+                 data-src="assets/video/showcase-hq.mp4?v=2" data-hevc="assets/video/showcase-hevc.mp4?v=1"
+                 data-balanced="assets/video/showcase.mp4?v=10" data-mobile="assets/video/showcase-mobile.mp4?v=10" data-lite="assets/video/showcase-lite.mp4?v=10"
+                 poster="assets/video/showcase-preview.webp?v=1" aria-label="四足歩行ロボットの旋回と会釈、ドローンの飛行、レーザ加工の研究イメージ（CG）"
                  data-label-en="Research animation of a quadruped turning and bowing, a hovering drone and laser engraving"></video>
+          <script id="start-showcase">
+            // Start while the page is being parsed. The deferred player handles
+            // scrolling, dialog visibility, motion preferences and decode errors.
+            (() => {
+              const video = document.currentScript.previousElementSibling;
+              const {src, hevc, balanced, mobile, lite} = video.dataset;
+              const network = navigator.connection;
+              const speed = network?.downlink || Infinity;
+              let file = src;
+              if (network?.saveData || /2g/.test(network?.effectiveType) || speed < .75) file = lite;
+              else if (speed < 1.25) file = mobile;
+              else if (speed < 2.1) file = balanced;
+              else if (video.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') === 'probably') file = hevc;
+              video.dataset.initial = file;
+              if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+              if (location.hash && !['#top', '#main', '#our-approach'].includes(location.hash)) return;
+              video.muted = true;
+              video.src = file;
+              video.play().catch(() => {});
+            })();
+          </script>
         </div>
         <div class="headline">
           <p class="discipline" lang="en">AI × Mechanical Engineering</p>
