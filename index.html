@@ -33,7 +33,7 @@
   <script defer src="assets/config.js?v=20261008-3"></script>
   <script defer src="assets/lab.js?v=20261213-6"></script>
   <script defer src="assets/michizane.js?v=20261213-9"></script>
-  <script defer src="assets/motion.js?v=20261220-3"></script>
+  <script defer src="assets/motion.js?v=20261220-4"></script>
 </head>
 <body class="index">
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
@@ -63,8 +63,8 @@
       <div class="showcase-inner">
         <div class="cinema">
           <video class="sequence" muted loop playsinline disablepictureinpicture preload="auto" width="1620" height="1080"
-                 data-src="assets/video/showcase-hq.mp4?v=3" data-hevc="assets/video/showcase-hevc.mp4?v=2"
-                 data-balanced="assets/video/showcase.mp4?v=11" data-mobile="assets/video/showcase-mobile.mp4?v=11" data-lite="assets/video/showcase-lite.mp4?v=11"
+                 data-src="assets/video/showcase-hq.mp4?v=4" data-hevc="assets/video/showcase-hevc.mp4?v=3"
+                 data-balanced="assets/video/showcase.mp4?v=12" data-mobile="assets/video/showcase-mobile.mp4?v=12" data-lite="assets/video/showcase-lite.mp4?v=12"
                  poster="assets/video/showcase-preview.webp?v=1" aria-label="四足歩行ロボットの旋回と会釈、ドローンの飛行、レーザ加工の研究イメージ（CG）"
                  data-label-en="Research animation of a quadruped turning and bowing, a hovering drone and laser engraving"></video>
           <script id="start-showcase">
@@ -74,12 +74,15 @@
               const video = document.currentScript.previousElementSibling;
               const {src, hevc, balanced, mobile, lite} = video.dataset;
               const network = navigator.connection;
-              const speed = network?.downlink || Infinity;
+              const speed = network?.downlink || undefined;
+              // Keep full resolution when the browser omits its network estimate.
+              // Allow headroom for short bitrate spikes and other page resources.
               let file = src;
               if (network?.saveData || /2g/.test(network?.effectiveType) || speed < .75) file = lite;
               else if (speed < 1.25) file = mobile;
-              else if (speed < 2.1) file = balanced;
-              else if (video.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') === 'probably') file = hevc;
+              else if ((!speed || speed >= 1.65) &&
+                       video.canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') === 'probably') file = hevc;
+              else if (!speed || speed < 2.4) file = balanced;
               video.dataset.initial = file;
               if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
               if (location.hash && !['#top', '#main', '#our-approach'].includes(location.hash)) return;
