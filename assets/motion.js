@@ -46,9 +46,222 @@
     return pixels < 530 || speed < 1.85 ? lite : src;
   }
 
+  // Each scene owns a decoder and a stable URL. Only one scene plays at a time.
+  function makePlaylist(holder) {
+    const scenes = Array.from(holder.querySelectorAll('.cinema video'));
+    const button = holder.querySelector('.play-scenes');
+    const bad = new Set();
+    const slower = {hevc:'balanced', src:'balanced', balanced:'mobile', mobile:'lite'};
+    const speed = navigator.connection?.downlink || Infinity;
+    let tier = scenes[0].dataset.tier;
+    let current = scenes[0], wanted = current;
+    let enabled = false, started = false;
+    let cutTimer, startupTimer, recoveryTimer, callback;
+    let lastTime = -1, lastProgress = 0, lastRetry = -Infinity;
+    let connectionSlow = false;
+    const next = v => {
+      const i = scenes.indexOf(v);
+      for (let j=1; j<=scenes.length; j++) {
+        const candidate = scenes[(i+j) % scenes.length];
+        if (!bad.has(candidate)) return candidate;
+      }
+    };
+    function lead(v) {
+      for (let i=0; i<v.buffered.length; i++) {
+        if (v.buffered.start(i) <= v.currentTime + .05 && v.buffered.end(i) > v.currentTime)
+          return v.buffered.end(i) - v.currentTime;
+      }
+      return 0;
+    }
+    function load(v, quality) {
+      v.dataset.tier = quality;
+      v.muted = true;
+      v.preload = 'auto';
+      v.src = v.dataset[quality];
+    }
+    function prepare(v) {
+      if (!v.hasAttribute('src')) load(v,tier);
+      else if (v.ended || (v !== current && v.paused && v.currentTime > .01)) v.currentTime = 0;
+    }
+    function preload() {
+      if (!enabled || wanted !== current || !started || current.paused) return;
+      const remaining = current.duration - current.currentTime;
+      if (!Number.isFinite(remaining)) return;
+      // Keep the active stream first on constrained links. The next clip can
+      // be read in parallel once the current one is safe or almost finished.
+      const buffer = lead(current);
+      const upcoming = next(current);
+      if (!upcoming || upcoming === current) return;
+      if (!upcoming.hasAttribute('src') && buffer < remaining - .06 && buffer < 2.6) {
+        if (remaining > .85 || buffer < remaining * .55) return;
+        if (!connectionSlow) tier = slower[tier] || tier;
+      }
+      prepare(upcoming);
+    }
+    function clearCut() {
+      clearTimeout(cutTimer);
+      if (callback != null) current.cancelVideoFrameCallback?.(callback);
+      callback = null;
+    }
+    function play() {
+      if (!enabled || !button.hidden || !wanted.paused) return;
+      const v = wanted;
+      v.muted = true;
+      v.play().catch(e => {
+        if (!enabled || v !== wanted || e.name === 'AbortError' || v.error) return;
+        button.hidden = false;
+      });
+    }
+    function reveal(v) {
+      if (!enabled || v !== wanted || v.paused) return;
+      started = true;
+      clearTimeout(startupTimer);
+      if (v !== current) {
+        const old = current;
+        clearCut();
+        current = v;
+        connectionSlow = false;
+        v.classList.add('is-current');
+        old.classList.remove('is-current');
+        old.pause();
+      }
+      preload();
+    }
+    function advance(v) {
+      if (!enabled || current !== v || wanted !== v) return;
+      clearCut();
+      const upcoming = next(v);
+      if (!upcoming) { button.hidden = false; return; }
+      wanted = upcoming;
+      prepare(wanted);
+      lastTime = -1;
+      play();
+    }
+    // Prime the next scene before the last frame expires. The ended event
+    // covers browsers without frame callbacks and late frame delivery.
+    function armCut(v) {
+      if (!enabled || v !== current || v !== wanted || v.paused ||
+          !v.requestVideoFrameCallback || callback != null ||
+          !(v.duration - v.currentTime < .65)) return;
+      callback = v.requestVideoFrameCallback((now, frame) => {
+        callback = null;
+        if (!enabled || v !== current || v !== wanted || v.paused) return;
+        const left = v.duration - frame.mediaTime;
+        if (left > .042) { armCut(v); return; }
+        const delay = frame.expectedDisplayTime - now + left * 1000 - 14;
+        cutTimer = setTimeout(() => advance(v), Math.max(0,Math.min(delay,42)));
+      });
+    }
+    function fail(v) {
+      if (bad.has(v)) return;
+      const lower = slower[v.dataset.tier];
+      if (lower) {
+        tier = lower;
+        load(v,lower);
+      } else {
+        bad.add(v);
+        if (v !== wanted) return;
+        const another = next(v);
+        if (!another) { button.hidden = false; return; }
+        wanted = another;
+        prepare(wanted);
+      }
+      if (v === current) clearCut();
+      if (v === wanted || bad.has(v)) { lastTime = -1; play(); }
+    }
+    function watch() {
+      if (!enabled) return;
+      const t = performance.now();
+      const v = wanted;
+      const progress = v.readyState < 3 ? v.currentTime + lead(v) : v.currentTime;
+      if (v.ended && v === current) advance(v);
+      else if (progress !== lastTime || !button.hidden) {
+        lastProgress = t;
+        lastTime = progress;
+      } else if (t - lastProgress > 2600) {
+        lastProgress = t;
+        if (v.paused) play();
+        else if (v.readyState >= 3 && !v.seeking) {
+          // A decoder can suspend during a tab or audio-route change.
+          v.pause();
+          play();
+        } else if (lead(v) < .01 && slower[v.dataset.tier]) {
+          fail(v);
+        }
+      }
+      recoveryTimer = setTimeout(watch, 750);
+    }
+    function begin() {
+      if (!enabled || started || wanted !== scenes[0]) return;
+      clearTimeout(startupTimer);
+      play();
+    }
+    for (const v of scenes) {
+      v.addEventListener('playing', () => reveal(v));
+      v.addEventListener('ended', () => advance(v));
+      v.addEventListener('error', () => fail(v));
+      v.addEventListener('pause', () => {
+        if (!enabled || v !== wanted || !v.paused || v.ended || v.error || !button.hidden ||
+            document.hidden || film?.open || reduced.matches || performance.now() - lastRetry < 750) return;
+        lastRetry = performance.now();
+        play();
+      });
+      v.addEventListener('waiting', () => {
+        if (!connectionSlow && enabled && v === current && v.currentTime > .1 && v.duration - v.currentTime > .1) {
+          connectionSlow = true;
+          tier = slower[tier] || tier;
+        }
+      });
+      v.addEventListener('progress', () => {
+        if (v !== current) return;
+        if (!started && lead(v) >= (speed < .85 ? 1.15 : .68)) begin();
+        preload();
+      });
+      v.addEventListener('timeupdate', () => {
+        if (v !== current) return;
+        preload();
+        armCut(v);
+      });
+    }
+    button.addEventListener('click', () => {
+      if (!enabled) return;
+      button.hidden = true;
+      if (bad.size === scenes.length) {
+        bad.clear();
+        wanted = scenes[0];
+        load(wanted, 'lite');
+      }
+      play();
+    });
+    return on => {
+      enabled = !!on;
+      clearTimeout(recoveryTimer);
+      clearTimeout(startupTimer);
+      clearCut();
+      if (!enabled) {
+        for (const v of scenes) if (!v.paused) v.pause();
+        return;
+      }
+      if (wanted.error) fail(wanted);
+      else if (wanted.ended && wanted === current) advance(wanted);
+      else {
+        prepare(wanted);
+        if (!wanted.paused && wanted.readyState >= 3) reveal(wanted);
+        if (!started && speed < 2.1 && lead(wanted) < (speed < .85 ? 1.15 : .68))
+          startupTimer = setTimeout(begin, speed < .85 ? 1300 : 750);
+        else play();
+      }
+      lastTime = -1;
+      preload();
+      armCut(current);
+      watch();
+    };
+  }
+
   function install(holder) {
     const video = holder.querySelector('video');
     const canvas = holder.querySelector('canvas');
+    const playlist = video.dataset.tier && holder.querySelector('[data-scenes]') ? makePlaylist(holder) : null;
     const inView = canvas ? .45 : .2;
     let visible = null;
     let initialized = false;
@@ -88,6 +301,8 @@
       video.muted = true;
       video.preload = 'auto';
       video.src = source(video);
+      // Match the live ring's 35-second rotation on devices without WebGL.
+      if (canvas) video.defaultPlaybackRate = video.playbackRate = 42 / 35;
       if (video.dataset.lite && !video.dataset.mobile) bufferCard();
       else update();
       return true;
@@ -126,6 +341,7 @@
       // Leave the inline player's first play request alone in that case.
       if (visible === null && !document.hidden && !film?.open && !reduced.matches) return;
       const play = active();
+      if (playlist) return playlist(play);
       if (play && canvas && !initialized) openRing();
       if (!play || !tick) {
         cancelAnimationFrame(frame);
@@ -160,7 +376,7 @@
       video.src = failed === hevc ? src : failed === src && balanced ? balanced : lite;
       update();
     }
-    if (video.dataset.lite) {
+    if (!playlist && video.dataset.lite) {
       video.addEventListener('error', onError);
       if (video.error) onError();
     }

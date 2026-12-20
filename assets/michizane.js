@@ -164,7 +164,7 @@ precision highp float;
     const canvas=holder.querySelector('canvas');
     const draw=renderer(canvas);
     // One degree of freedom: rotation about the vertical diameter.
-    const tau=2*Math.PI, rate=tau/42;
+    const tau=2*Math.PI, rate=tau/35;
     let yaw=0,phase=-.55,drag=null;
     const redraw=()=>draw(yaw,phase);
     const size=()=>{
