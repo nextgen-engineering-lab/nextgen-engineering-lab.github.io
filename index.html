@@ -27,7 +27,7 @@
   <link rel="preload" as="image" href="assets/video/showcase-preview.webp?v=1" fetchpriority="high">
   <style>
     /* Local Noto Sans JP subset covering the home page. See assets/fonts/OFL-noto-sans-jp.txt. */
-    @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-home.woff2?v=9") format("woff2") }
+    @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-home.woff2?v=10") format("woff2") }
     .cinema[data-scenes] .sequence { opacity:0 }
     .cinema[data-scenes] .sequence.is-current { opacity:1 }
     .cinema .play-scenes { position:absolute; inset:auto 0 5%; margin:auto; width:fit-content; pointer-events:auto; z-index:2; padding:.65em 1.1em; background:#0068d5; color:white; border-radius:2em; font-size:.9rem }
@@ -161,7 +161,7 @@
         <details class="news-item" id="imasu-news">
           <summary><time datetime="2026-12-27">2026.12.27</time><span id="imasu-news-title" data-ja="安否確認システム「Imasu（イマス）」を製作中" data-en="Imasu earthquake safety check system in development">安否確認システム「Imasu（イマス）」を製作中</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story">
-            <p data-readable-paragraph=""><span data-ja="設定した震度以上の地震が起きると、安否確認メールを自動送信します。" data-en="Imasu automatically sends a safety check email when shaking reaches a preset level.">設定した震度以上の地震が起きると、安否確認メールを自動送信します。</span><br><span data-ja="利用上限内なら無料で運用できます。" data-en="It can run at no cost within each service’s free tier.">利用上限内なら無料で運用できます。</span></p>
+            <p data-readable-paragraph=""><span data-ja="設定した震度以上の地震が起きると、安否確認メールを自動送信します。" data-en="Imasu automatically sends a safety check email when shaking reaches a preset level.">設定した震度以上の地震が起きると、安否確認メールを自動送信します。</span><br><span data-ja="利用上限内なら無料で運用できます。" data-en="It can run at no cost within each service’s free tier.">利用上限内なら無料で運用できます。</span><br><small style="color:var(--muted);font-size:.9em" data-ja="新潟県内で震度1以上の地震を検知する実証試験において、個人のGoogleアカウントから大学の学内メールアドレスへの通知を確認しました。" data-en="In a field test in Niigata Prefecture, we confirmed that a notification sent from a personal Google Account reached a university email address when Imasu detected shaking of 1 or higher on the JMA seismic intensity scale.">新潟県内で震度1以上の地震を検知する実証試験において、個人のGoogleアカウントから大学の学内メールアドレスへの通知を確認しました。</small></p>
             <ol class="imasu-flow" role="list" aria-label="Imasuの仕組み" data-label-en="How Imasu works">
               <li>
                 <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 21h6l3-7 5 18 5-26 4 21 4-12 3 6h6"/></svg>
