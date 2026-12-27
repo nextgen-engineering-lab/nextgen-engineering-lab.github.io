@@ -27,10 +27,34 @@
   <link rel="preload" as="image" href="assets/video/showcase-preview.webp?v=1" fetchpriority="high">
   <style>
     /* Local Noto Sans JP subset covering the home page. See assets/fonts/OFL-noto-sans-jp.txt. */
-    @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-home.woff2?v=8") format("woff2") }
+    @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-home.woff2?v=9") format("woff2") }
     .cinema[data-scenes] .sequence { opacity:0 }
     .cinema[data-scenes] .sequence.is-current { opacity:1 }
     .cinema .play-scenes { position:absolute; inset:auto 0 5%; margin:auto; width:fit-content; pointer-events:auto; z-index:2; padding:.65em 1.1em; background:#0068d5; color:white; border-radius:2em; font-size:.9rem }
+    .story .imasu-flow {
+      display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); list-style:none;
+      margin-top:16px; padding:18px 6px; border-radius:12px; background:var(--surface);
+      text-align:center; line-height:1.5;
+    }
+    .story .imasu-flow li { display:grid; justify-items:center; position:relative; gap:2px; margin:0 }
+    .imasu-flow svg {
+      width:34px; height:34px; margin-bottom:5px; fill:none; stroke:var(--blue);
+      stroke-width:2; stroke-linecap:round; stroke-linejoin:round;
+    }
+    .imasu-flow span { font-weight:520; font-size:.9rem }
+    .imasu-flow small { color:var(--muted); font-size:.78rem }
+    .imasu-flow li+li::before {
+      content:""; position:absolute; top:12px; left:-6px; width:8px; height:8px;
+      border:solid var(--blue); border-width:1.5px 1.5px 0 0; transform:rotate(45deg);
+    }
+    @media (max-width:580px) {
+      .story .imasu-flow { grid-template-columns:1fr; gap:18px; padding:16px; text-align:left }
+      .story .imasu-flow li { grid-template-columns:28px 5.5em 1fr; align-items:center; gap:10px }
+      .imasu-flow svg { width:28px; height:28px; margin:0 }
+      .imasu-flow li+li::before { top:-15px; left:10px; width:6px; height:6px; transform:rotate(135deg) }
+      .imasu-flow :is(span,small) { justify-self:start }
+      .imasu-flow span:lang(en) { font-size:.82rem }
+    }
   </style>
   <link rel="stylesheet" href="assets/lab.css?v=20261220-1">
   <script defer src="assets/config.js?v=20261008-3"></script>
@@ -135,8 +159,32 @@
     </div>
       <div class="news-list">
         <details class="news-item" id="imasu-news">
-          <summary><time datetime="2026-12-27">2026.12.27</time><span id="imasu-news-title" data-ja="安否確認システム「Imasu（イマス）」を試作" data-en="Imasu: a prototype safety confirmation system">安否確認システム「Imasu（イマス）」を試作</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
-          <div class="story"><p data-ja="地震情報に連動し、教育機関における安否確認の通知と回答集約を支援するシステムを試作しました。災害時の事務負担の軽減と迅速な状況把握を目指しています。現在は試作・検証段階であり、大学の正式な安否確認システムではありません。" data-en="We have prototyped a system that uses earthquake information to support safety notifications and response collection at educational institutions. It aims to reduce administrative workload and help assess situations promptly during disasters. It is currently under evaluation and is not an official university safety confirmation system.">地震情報に連動し、教育機関における安否確認の通知と回答集約を支援するシステムを試作しました。災害時の事務負担の軽減と迅速な状況把握を目指しています。現在は試作・検証段階であり、大学の正式な安否確認システムではありません。</p></div>
+          <summary><time datetime="2026-12-27">2026.12.27</time><span id="imasu-news-title" data-ja="安否確認システム「Imasu（イマス）」を製作中" data-en="Imasu earthquake safety check system in development">安否確認システム「Imasu（イマス）」を製作中</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+          <div class="story">
+            <p data-readable-paragraph=""><span data-ja="設定した震度以上の地震が起きると、安否確認メールを自動送信します。" data-en="Imasu automatically sends a safety check email when shaking reaches a preset level.">設定した震度以上の地震が起きると、安否確認メールを自動送信します。</span><br><span data-ja="利用上限内なら無料で運用できます。" data-en="It can run at no cost within each service’s free tier.">利用上限内なら無料で運用できます。</span></p>
+            <ol class="imasu-flow" role="list" aria-label="Imasuの仕組み" data-label-en="How Imasu works">
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 21h6l3-7 5 18 5-26 4 21 4-12 3 6h6"/></svg>
+                <span data-ja="地震情報" data-en="Earthquake data">地震情報</span>
+                <small data-ja="気象庁" data-en="JMA">気象庁</small>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 40 40"><path d="M11 31a8 8 0 0 1-1-15.94A11 11 0 0 1 31.5 17a7 7 0 0 1-.5 14Z"/><path d="m15 21 3.5 3.5L26 17"/></svg>
+                <span data-ja="震度判定" data-en="Intensity check">震度判定</span>
+                <small>Cloudflare Workers</small>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 40 40"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 13 10a3.3 3.3 0 0 0 4 0l13-10"/></svg>
+                <span data-ja="メール通知" data-en="Email alert">メール通知</span>
+                <small>Google Apps Script</small>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3"/><path d="m13 15 2 2 4-5m-6 13 2 2 4-5m4-7h4m-4 10h4"/></svg>
+                <span data-ja="回答・集計" data-en="Responses">回答・集計</span>
+                <small>Microsoft Forms</small>
+              </li>
+            </ol>
+          </div>
         </details>
         <details class="news-item" id="iruno-news">
           <summary><time datetime="2026-12-22">2026.12.22</time><span id="iruno-news-title" data-nosnippet data-ja="出席管理アプリ「Iruno」を公開" data-en="Iruno attendance app now available">出席管理アプリ「Iruno」を公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
