@@ -17,3 +17,5 @@
 - Name spelling 佐藤　敦, birthplace Kagawa, and detailed biography: supplied directly by the researcher on 2026-10-02.
 
 - 2026-10-02 update: white theme; real-robot video replaced with user-supplied Video Project 1 (1).mp4 (15.4 seconds).
+- 2026-12-28, 3D-printed shoes: `assets/mio114.webp` is a design illustration of the lab's MIO 114 concept. The background of the project render was changed to white using AI image editing. The illustration is not a photograph of a fabricated shoe. The description of STARAY's FLOW printing process follows [STARAY's product page](https://staray.co.jp/products/flow).
+- `assets/fonts/noto-sans-jp-shoes.woff2` supplements the existing home page font for this news item. Noto Sans JP variable, version 2.004, subset from @fontsource-variable/noto-sans-jp 6.0.0, under the SIL Open Font License in `assets/fonts/OFL-noto-sans-jp.txt`.
