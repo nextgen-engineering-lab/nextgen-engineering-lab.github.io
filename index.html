@@ -55,6 +55,13 @@
       .imasu-flow :is(span,small) { justify-self:start }
       .imasu-flow span:lang(en) { font-size:.82rem }
     }
+    @font-face { font-family:"Noto Sans JP"; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-shoes.woff2") format("woff2"); unicode-range:U+305A,U+306D,U+30BA,U+30CE,U+5149,U+5316,U+5C64,U+5F53,U+5F62,U+6027,U+6226,U+6311,U+67D4,U+6A39,U+6EB6,U+6FC3,U+71B1,U+786C,U+7A4D,U+7D3A,U+8102,U+8EDF,U+9020,U+91CD }
+    .mio114-story { display:grid; grid-template-columns:1.12fr 1fr; gap:clamp(24px,4vw,56px); align-items:center }
+    .mio114-story figure { width:100%; max-width:420px; margin-inline:auto; text-align:center }
+    .mio114-story figcaption { margin-top:6px; font-size:.82rem }
+    @media (max-width:790px) {
+      .mio114-story { grid-template-columns:1fr; gap:18px }
+    }
   </style>
   <link rel="stylesheet" href="assets/lab.css?v=20261220-1">
   <script defer src="assets/config.js?v=20261008-3"></script>
@@ -158,6 +165,19 @@
       
     </div>
       <div class="news-list">
+        <details class="news-item" id="mio114-news">
+          <summary><time datetime="2026-12-28">2026.12.28</time><span data-ja="3Dプリントシューズ製作への挑戦" data-en="The challenge of 3D printing shoes">3Dプリントシューズ製作への挑戦</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+          <div class="story mio114-story">
+            <div>
+              <p data-readable-paragraph="" data-ja="STARAYのシューズ「FLOW」は、光硬化性樹脂を使って一体造形されています。" data-en="STARAY prints its FLOW shoes in one piece using a resin that hardens when exposed to light.">STARAYのシューズ「FLOW」は、光硬化性樹脂を使って一体造形されています。</p>
+              <p data-readable-paragraph="" data-ja="当研究室では、柔軟な樹脂（TPU）を熱で溶かし、ノズルから押し出して一層ずつ積み重ねるFDM方式で、シューズの製作に挑戦しています。" data-en="Our lab is exploring how to make shoes using fused deposition modeling (FDM). We melt a flexible plastic called thermoplastic polyurethane (TPU) and extrude it through a nozzle, building up the shoe layer by layer.">当研究室では、柔軟な樹脂（TPU）を熱で溶かし、ノズルから押し出して一層ずつ積み重ねるFDM方式で、シューズの製作に挑戦しています。</p>
+            </div>
+            <figure>
+              <img src="assets/mio114.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="白い本体に濃紺のリングを組み合わせたシューズ" data-alt-en="A white lace-up shoe with a navy blue ring around the sole">
+              <figcaption data-ja="「MIO 114」の設計イメージ" data-en="MIO 114 shoe design concept">「MIO 114」の設計イメージ</figcaption>
+            </figure>
+          </div>
+        </details>
         <details class="news-item" id="imasu-news">
           <summary id="bujika-news"><time datetime="2026-12-27">2026.12.27</time><span id="imasu-news-title" data-ja="安否確認システム「Bujika（ブジカ）」を開発中" data-en="Bujika earthquake safety check system in development">安否確認システム「Bujika（ブジカ）」を開発中</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story">
