@@ -25,10 +25,10 @@
   </script>
   <meta property="og:url" content="https://nextgen-engineering-lab.github.io/">
   <link rel="preload" as="image" href="assets/video/showcase-preview.webp?v=1" fetchpriority="high">
-  <link rel="preload" href="assets/fonts/noto-sans-jp-index-v11.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-jp-index-v12.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* Noto Sans JP 2.004, variable subset for this page. SIL OFL 1.1, assets/fonts/OFL-noto-sans-jp.txt */
-    @font-face { font-family:"Noto Sans JP"; font-style:normal; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-index-v11.woff2") format("woff2") }
+    @font-face { font-family:"Noto Sans JP"; font-style:normal; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-index-v12.woff2") format("woff2") }
     .cinema[data-scenes] .sequence { opacity:0 }
     .cinema[data-scenes] .sequence.is-current { opacity:1 }
     .cinema .play-scenes { position:absolute; inset:auto 0 5%; margin:auto; width:fit-content; pointer-events:auto; z-index:2; padding:.65em 1.1em; background:#0068d5; color:white; border-radius:2em; font-size:.9rem }
@@ -157,26 +157,10 @@
       #jikan-news .jikan-note { margin-top:4px }
     }
 
-    /* Compact, responsive entry points to the existing app announcements. */
-    #apps.app-gallery { padding-block:clamp(40px,5vw,72px); border-top:1px solid var(--line) }
-    #apps .app-gallery-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:24px }
-    #apps .app-kicker { color:var(--blue); font-size:.72rem; font-weight:650; letter-spacing:.14em; margin-bottom:7px }
-    #apps h2 { font-size:clamp(1.8rem,3.25vw,3rem); letter-spacing:-.035em; line-height:1.2; font-weight:650 }
-    #apps .app-gallery-head>p { color:var(--muted); font-size:.95rem }
-    #apps .app-gallery-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
-    #apps .app-gallery-card { position:relative; min-width:0; display:flex; flex-direction:column; align-items:start; padding:clamp(16px,2vw,27px); border:1px solid #e4e7ec; border-radius:20px; background:linear-gradient(150deg,#fff 38%,#f5f9ff); transition:border-color .2s,box-shadow .2s,transform .2s; min-height:190px }
-    #apps .app-gallery-icon { display:grid; place-items:center; width:60px; height:60px; border-radius:17px; background:#eaf3ff; color:#0066cc; margin-bottom:18px }
-    #apps .app-gallery-icon svg { width:40px; height:40px }
-    #apps .app-gallery-name { font-size:clamp(1.38rem,2.2vw,1.85rem); line-height:1.25; font-weight:650; letter-spacing:-.03em }
-    #apps .app-gallery-desc { font-size:.9rem; color:var(--muted); line-height:1.45; margin-top:5px; padding-right:18px }
-    #apps .app-gallery-arrow { width:20px; height:20px; color:var(--blue); position:absolute; right:18px; top:20px; transition:transform .2s }
-    @media(hover:hover) { #apps .app-gallery-card:hover { border-color:#b3d3f7; box-shadow:0 8px 24px #173e7010; transform:translateY(-2px) } #apps .app-gallery-card:hover .app-gallery-arrow { transform:translateX(3px) } }
-    @media(max-width:800px) { #apps .app-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } #apps .app-gallery-card { min-height:155px; border-radius:16px } #apps .app-gallery-icon { width:50px;height:50px;margin-bottom:12px;border-radius:13px } #apps .app-gallery-icon svg { width:34px;height:34px } #apps .app-gallery-arrow { right:12px;top:12px } }
-    @media(max-width:420px) { #apps .app-gallery-head { align-items:start; flex-direction:column; gap:6px; margin-bottom:18px } #apps .app-gallery-desc { font-size:.82rem; padding-right:0 } }
-    @media(prefers-reduced-motion:reduce) { #apps .app-gallery-card,#apps .app-gallery-arrow { transition:none } #apps .app-gallery-card:hover { transform:none } }
-    #apps+#news { border-top:1px solid var(--line) }
   </style>
   <link rel="stylesheet" href="assets/lab.css?v=20261220-1">
+  <link rel="stylesheet" href="assets/home.css?v=20270102-1">
+  <script defer src="assets/home.js?v=20270102-1"></script>
   <script defer src="assets/config.js?v=20261008-3"></script>
   <script defer src="assets/lab.js?v=20261213-6"></script>
   <script defer src="assets/michizane.js?v=20261220-10"></script>
@@ -255,62 +239,100 @@
         </div>
       </div>
     </section>
-    <section class="feature" id="ai-director" aria-labelledby="director-title">
-      <div class="wrap split">
-        <div class="ribbon" data-motion>
-        <video muted playsinline disablepictureinpicture preload="none" data-src="assets/video/michizane.mp4?v=9" poster="assets/video/michizane.jpg?v=9" width="720" height="720" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></video>
-        <canvas width="720" height="720" hidden role="img" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></canvas>
+    <nav class="topic-links wrap" aria-label="研究テーマ" data-label-en="Research topics">
+      <a href="research.html#robotics" class="topic-link">
+        <span class="topic-meta"><span aria-hidden="true">01</span><span data-ja="四足歩行ロボット" data-en="Quadruped robots">四足歩行ロボット</span></span>
+        <strong data-ja="足先の素材で、歩き方は変わる？" data-en="How do different foot materials affect a robot’s gait?">足先の素材で、歩き方は変わる？</strong>
+        <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="research.html#drones" class="topic-link">
+        <span class="topic-meta"><span aria-hidden="true">02</span><span data-ja="ドローンの音響定位" data-en="Drone acoustics">ドローンの音響定位</span></span>
+        <strong data-ja="飛びながら、声の方向を探せる？" data-en="Can a drone locate a voice in flight?">飛びながら、声の方向を探せる？</strong>
+        <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="research.html#laser" class="topic-link">
+        <span class="topic-meta"><span aria-hidden="true">03</span><span data-ja="レーザ加工" data-en="Laser processing">レーザ加工</span></span>
+        <strong data-ja="画像から、焦点のずれがわかる？" data-en="Can a camera tell when a laser is out of focus?">画像から、焦点のずれがわかる？</strong>
+        <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </nav>
+    <div class="contact-paths">
+      <div class="wrap">
+        <a href="contact.html?topic=visit#contact-form">
+          <small data-ja="学生の皆さんへ" data-en="For students">学生の皆さんへ</small>
+          <span data-ja="研究室見学の相談" data-en="Arrange a lab visit">研究室見学の相談</span><svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+        <a href="contact.html?topic=collaboration#contact-form">
+          <small data-ja="企業・研究機関の方へ" data-en="For industry and academia">企業・研究機関の方へ</small>
+          <span data-ja="共同研究の相談" data-en="Discuss a collaboration">共同研究の相談</span><svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
       </div>
-        <div class="director-copy">
-          <p class="role"><span data-ja="AI研究室長" data-en="Virtual Lab Director">AI研究室長</span></p>
-          <h2 id="director-title"><span data-ja="道真" data-en="Michizane">道真</span></h2>
-          <p class="director-about"><span data-en="An AI partner for exploring research ideas." data-ja="研究のアイデアを、一緒に考える。">研究のアイデアを、一緒に考える。</span></p>
-          <div class="actions">
-            <a class="explore" href="members.html#ai-director"><span data-ja="詳しく見る" data-en="Learn more">詳しく見る</span></a>
-            <a class="more" href="#michizane-agent-download-news"><span data-ja="アプリを入手" data-en="Get the app">アプリを入手</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
-          </div>
+    </div>
+    <section class="prototype wrap" aria-labelledby="prototype-title">
+      <a class="prototype-link" href="#mio114-news">
+        <picture>
+          <source type="image/avif" srcset="assets/mio114-480.avif 480w, assets/mio114-840.avif 840w, assets/mio114-1200.avif 1200w" sizes="(max-width:700px) 89vw, (max-width:1100px) 42vw, 440px">
+          <img src="assets/mio114-840.webp" width="840" height="615" loading="lazy" decoding="async" alt="白いシューズの試作品" data-alt-en="Our white shoe prototype">
+        </picture>
+        <div class="prototype-copy">
+          <p class="micro-label" data-ja="試作レポート" data-en="Prototype report">試作レポート</p>
+          <h2 id="prototype-title"><span data-ja="3Dプリントした靴を、" data-en="Trying on a shoe ">3Dプリントした靴を、</span><span data-ja="履いてみた。" data-en="we 3D printed">履いてみた。</span></h2>
+          <p class="prototype-note"><span data-ja="厚い靴底で、歩くと足元がふわふわに。" data-en="The thick sole felt too soft underfoot. ">厚い靴底で、歩くと足元がふわふわに。</span><span data-ja="履き心地と、造形で見つかった課題を紹介します。" data-en="Here’s what we learned from printing and wearing it.">履き心地と、造形で見つかった課題を紹介します。</span></p>
+          <span class="home-action"><span data-ja="試作の様子を見る" data-en="Read the report">試作の様子を見る</span><svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
         </div>
-      </div>
+      </a>
     </section>
-    <section id="apps" class="wrap app-gallery" aria-labelledby="apps-title">
-      <div class="app-gallery-head"><div><p class="app-kicker" lang="en">TOOLS FROM THE LAB</p><h2 id="apps-title"><span data-ja="公開アプリ" data-en="Apps from the lab">公開アプリ</span></h2></div><p data-ja="授業や研究に。" data-en="For teaching and research.">授業や研究に。</p></div>
-      <div class="app-gallery-grid">
-        <a class="app-gallery-card" href="#jikan-news">
-          <span class="app-gallery-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M24 14v11l7 4"/></svg></span>
-          <span class="app-gallery-name" lang="en">Jikan</span>
-          <span class="app-gallery-desc" data-ja="時間管理" data-en="Time management">時間管理</span>
-          <svg class="app-gallery-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
-        </a>
-        <a class="app-gallery-card" href="#bell-news">
-          <span class="app-gallery-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 32h24c-4-4-5-7-5-14a7 7 0 0 0-14 0c0 7-1 10-5 14Z"/><path d="M20 36a4 4 0 0 0 8 0M24 7v4"/></svg></span>
-          <span class="app-gallery-name" lang="en">Bell</span>
-          <span class="app-gallery-desc" data-ja="プレゼンタイマー" data-en="Presentation timer">プレゼンタイマー</span>
-          <svg class="app-gallery-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
-        </a>
-        <a class="app-gallery-card" href="#iruno-news">
-          <span class="app-gallery-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h12v12H8zM28 8h12v12H28zM8 28h12v12H8zM30 28v6h10v6H28m12-12h-4" stroke-linejoin="round"/><path d="M12 12h4v4h-4zM32 12h4v4h-4zM12 32h4v4h-4z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="app-gallery-name" lang="en">Iruno</span>
-          <span class="app-gallery-desc" data-ja="出席管理" data-en="Attendance">出席管理</span>
-          <svg class="app-gallery-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
-        </a>
-        <a class="app-gallery-card" href="#itsuni-news">
-          <span class="app-gallery-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="32" height="29" rx="4"/><path d="M8 21h32M16 7v10M32 7v10m-15 14 5 5 9-9"/></svg></span>
-          <span class="app-gallery-name" lang="en">Itsuni</span>
-          <span class="app-gallery-desc" data-ja="日程調整" data-en="Scheduling">日程調整</span>
-          <svg class="app-gallery-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-6-6 6 6-6 6"/></svg>
-        </a>
-      </div>
-    </section>
+    <div class="lab-tools wrap">
+      <section id="ai-director" aria-labelledby="director-title">
+        <div class="ribbon" data-motion>
+          <video muted playsinline disablepictureinpicture preload="none" data-src="assets/video/michizane.mp4?v=9" poster="assets/video/michizane.jpg?v=9" width="720" height="720" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></video>
+          <canvas width="720" height="720" hidden role="img" aria-label="紅梅色と深紫色が巡る道真の円環" data-label-en="Michizane’s spinning ring in plum pink and deep purple"></canvas>
+        </div>
+        <div class="director-info">
+          <p class="micro-label" data-ja="AI研究室長" data-en="Virtual lab director">AI研究室長</p>
+          <h2 id="director-title"><a href="members.html#ai-director"><span data-ja="道真" data-en="Michizane">道真</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></h2>
+          <p class="director-note" data-ja="研究のアイデアを、一緒に考える。" data-en="An AI partner for exploring research ideas.">研究のアイデアを、一緒に考える。</p>
+          <a class="home-action" href="#michizane-agent-download-news"><span data-ja="アプリを入手" data-en="Get the app">アプリを入手</span><svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+        </div>
+      </section>
+      <section id="apps" class="app-gallery" aria-labelledby="apps-title">
+        <h2 id="apps-title"><span data-ja="公開アプリ" data-en="Apps from the lab">公開アプリ</span></h2>
+        <div class="app-gallery-grid">
+          <a class="app-gallery-card" href="#jikan-news">
+            <span aria-hidden="true" class="app-gallery-icon icon-jikan"></span>
+            <span class="app-gallery-name" lang="en">Jikan</span>
+            <span class="app-gallery-desc" data-ja="時間管理" data-en="Time management">時間管理</span>
+          </a>
+          <a class="app-gallery-card" href="#bell-news">
+            <span aria-hidden="true" class="app-gallery-icon icon-bell"></span>
+            <span class="app-gallery-name" lang="en">Bell</span>
+            <span class="app-gallery-desc" data-ja="プレゼンタイマー" data-en="Presentation timer">プレゼンタイマー</span>
+          </a>
+          <a class="app-gallery-card" href="#iruno-news">
+            <span aria-hidden="true" class="app-gallery-icon icon-iruno"></span>
+            <span class="app-gallery-name" lang="en">Iruno</span>
+            <span class="app-gallery-desc" data-ja="出席管理" data-en="Attendance">出席管理</span>
+          </a>
+          <a class="app-gallery-card" href="#itsuni-news">
+            <span aria-hidden="true" class="app-gallery-icon icon-itsuni"></span>
+            <span class="app-gallery-name" lang="en">Itsuni</span>
+            <span class="app-gallery-desc" data-ja="日程調整" data-en="Scheduling">日程調整</span>
+          </a>
+        </div>
+      </section>
+    </div>
     <section class="wrap block highlights" id="news" aria-labelledby="news-title">
       <div class="section-title">
-      <h2 id="news-title"><span data-ja="お知らせ" data-en="News">お知らせ</span></h2>
-      
-    </div>
-      <div class="news-list">
+        <h2 id="news-title"><span data-ja="お知らせ" data-en="News">お知らせ</span></h2>
+        <button type="button" class="home-action" id="news-toggle" aria-controls="news-list" aria-expanded="false" hidden>
+          <span class="more-news" data-ja="すべて見る" data-en="View all">すべて見る</span><span class="less-news" data-ja="最新3件に戻す" data-en="Show latest three">最新3件に戻す</span><svg class="icon chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="news-list" id="news-list">
         <details class="news-item" id="jikan-news">
           <summary><time datetime="2027-01-02">2027.01.02</time><span id="jikan-news-title" data-ja="時間管理アプリ「Jikan（ジカン）」を公開" data-en="Jikan time management app now available">時間管理アプリ「Jikan（ジカン）」を公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story jikan-story">
-            <img src="Jikan-preview.webp" width="1120" height="630" loading="eager" alt="Jikanで残り90分を全画面表示した例" data-alt-en="Jikan showing 90 minutes remaining in full screen.">
+            <img src="Jikan-preview.webp" width="1120" height="630" loading="lazy" decoding="async" alt="Jikanで残り90分を全画面表示した例" data-alt-en="Jikan showing 90 minutes remaining in full screen.">
             <p class="jikan-intro" data-readable-paragraph="" data-ja="授業や試験の残り時間を大きく表示し、終了をチャイムで知らせます。" data-en="Show the time left in class or an exam on a large screen. A chime signals the end.">授業や試験の残り時間を大きく表示し、終了をチャイムで知らせます。</p>
             <div class="jikan-access">
               <div class="jikan-get">
@@ -508,10 +530,17 @@
         <a href="downloads/outlook-ai/" class="resource"><time datetime="2026-10-12">2026.10.12</time><span data-ja="Azureによるメール返信下書き作成の導入資料を公開" data-en="Azure setup guide for drafting email replies">Azureによるメール返信下書き作成の導入資料を公開</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
     </section>
-    <section class="student-call">
+    <section class="student-call" id="graduation-research" aria-labelledby="graduation-title">
       <div class="wrap">
         <div>
-          <h2><span data-ja="「なんで？」を、卒業研究に。" data-en="Turn curiosity into a research project.">「なんで？」を、卒業研究に。</span></h2>
+          <h2 id="graduation-title"><span data-ja="「好き」を卒業研究に。" data-en="Turn what you love into your graduation project.">「好き」を卒業研究に。</span></h2>
+          <p class="student-motto" data-ja="「好き」は、教えられない。与えられない。" data-en="No one can teach you what to love or give you that feeling.">「好き」は、教えられない。与えられない。</p>
+          <p class="student-thought">
+            <span data-ja="偉人たちが夢中で打ち込んだ日々を、" data-en="Perhaps what we call “hard work” in the lives of great people ">偉人たちが夢中で打ち込んだ日々を、</span><span><span data-ja="私たちは後から「努力」と" data-en="was time they spent ">私たちは後から「努力」と</span><span data-ja="呼んでいるのかもしれません。" data-en="absorbed in what they loved.">呼んでいるのかもしれません。</span></span>
+          </p>
+          <p class="student-policy">
+            <span data-ja="この研究室では、学生一人ひとりが" data-en="In our lab, each student starts with what they love, ">この研究室では、学生一人ひとりが</span><span data-ja="好きなことを出発点に、" data-en="chooses a question of their own ">好きなことを出発点に、</span><span data-ja="自分で研究テーマを考え、取り組みます。" data-en="and pursues it as a graduation project.">自分で研究テーマを考え、取り組みます。</span>
+          </p>
           <div class="link-row"><a class="button" href="students.html"><span data-ja="学生の皆さんへ" data-en="Student projects">学生の皆さんへ</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="go" href="contact.html?topic=visit#contact-form"><span data-ja="見学の相談" data-en="Arrange a visit">見学の相談</span><svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
         </div>
       </div>
@@ -538,6 +567,7 @@
         <a href="publications.html"><span data-ja="研究業績" data-en="Publications">研究業績</span></a>
         <a href="students.html"><span data-ja="学生の皆さんへ" data-en="For students">学生の皆さんへ</span></a>
         <a href="contact.html"><span data-ja="お問い合わせ" data-en="Contact">お問い合わせ</span></a>
+          <a href="index.html#apps"><span data-ja="公開アプリ" data-en="Apps">公開アプリ</span></a>
           <a href="index.html#news"><span data-ja="お知らせ" data-en="News">お知らせ</span></a>
           <a data-booking href="https://cal.com/佐藤敦-u9lood/reservation"><span data-ja="Web予約" data-en="Book">Web予約</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           <a href="https://www.sanjo-u.ac.jp/"><span data-ja="三条市立大学" data-en="Sanjo City University">三条市立大学</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>

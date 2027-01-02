@@ -9,7 +9,9 @@
   <link rel="canonical" href="https://nextgen-engineering-lab.github.io/contact.html">
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
   <link rel="preload" href="assets/fonts/noto-sans-jp-site.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/fonts/typography.css?v=20261031-1">
+  <style>
+    @font-face { font-family:"Noto Sans JP"; font-style:normal; font-weight:100 900; font-display:swap; src:url("assets/fonts/noto-sans-jp-site.woff") format("woff") }
+  </style>
   <link rel="stylesheet" href="assets/contact.css?v=20261024-1">
   <link rel="stylesheet" href="assets/lab.css?v=20261213-8">
   <script defer src="assets/config.js?v=20261008-3"></script>
@@ -63,6 +65,11 @@
 <button class="button cta cta-contact" disabled="" id="contact-submit" type="submit"><span data-en="Not yet available" data-ja="受付準備中">受付準備中</span></button></fieldset>
 <button class="button outline" hidden="" id="contact-retry" type="button"><span data-en="I have checked the submission status; allow editing and retry" data-ja="送信状況を確認したので再入力・再送する">送信状況を確認したので再入力・再送する</span></button>
 </form>
+<script>
+  if (new URLSearchParams(location.search).get('topic') === 'collaboration') {
+    document.getElementById('contact-topic').value = '共同研究';
+  }
+</script>
 </section>
 <div class="wrap">
 <section class="section two-col"><div><p class="eyebrow">COLLABORATION</p><h2 data-en="Research collaboration" data-ja="共同研究・技術相談">共同研究・技術相談</h2><p data-en="For inquiries about robotics, drones or laser processing, please include the following details." data-ja="ロボット、ドローン、レーザ加工のご相談は、次の内容をお知らせください。">ロボット、ドローン、レーザ加工のご相談は、次の内容をお知らせください。</p><div><ul class="skill-list"><li><span data-en="The device or product and its current challenges" data-ja="対象の機器・製品と、現在の課題">対象の機器・製品と、現在の課題</span></li><li><span data-en="The capability or improvement you would like to explore" data-ja="追加したい機能や、改善したいこと">追加したい機能や、改善したいこと</span></li><li><span data-en="Available data, experimental resources and timing" data-ja="使えるデータ・実験環境・ご希望の時期">使えるデータ・実験環境・ご希望の時期</span></li></ul><p class="muted" data-en="Students can share their research interests or ask about a laboratory visit." data-ja="学生の方は、興味のあるテーマや見学のご希望をお知らせください。">学生の方は、興味のあるテーマや見学のご希望をお知らせください。</p></div></div>
