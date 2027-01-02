@@ -19,3 +19,5 @@
 - 2026-10-02 update: white theme; real-robot video replaced with user-supplied Video Project 1 (1).mp4 (15.4 seconds).
 - 2026-12-28, 3D-printed shoes: `assets/mio114.webp` is a design illustration of the lab's MIO 114 concept. The white background and woven shoelaces were refined with AI image editing. The image illustrates the proposed design before fabrication.
 - `assets/fonts/noto-sans-jp-shoes.woff2` supplements the existing home page font for this news item. Noto Sans JP variable, version 2.004, subset from @fontsource-variable/noto-sans-jp 6.0.0, under the SIL Open Font License in `assets/fonts/OFL-noto-sans-jp.txt`.
+- 2027-01-02, 3D-printed shoe prototype: `assets/mio114-prototype.jpg` is the original photograph supplied by the researcher. It replaces the concept illustration in the news item.
+- `assets/mio114-tryout.woff2` adds 18 characters for the prototype report. It is a subset of Noto Sans JP variable 2.04, licensed under the SIL Open Font License in `assets/fonts/OFL-noto-sans-jp.txt`.
