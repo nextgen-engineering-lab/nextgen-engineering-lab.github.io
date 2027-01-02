@@ -74,6 +74,11 @@
     .bell-story { display:grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap:clamp(22px,3vw,40px); align-items:center }
     .bell-story img { width:100%; height:auto; border-radius:14px }
     .bell-story .download-links { gap:10px 20px }
+    .bell-mobile { display:flex; align-items:center; gap:12px; padding:15px 0; border-block:1px solid #dce5f0; margin-top:18px }
+    .bell-mobile .bell-note { margin-top:10px }
+    .bell-mobile .bell-qr { flex:0 0 123px }
+    .bell-mobile .bell-qr img { width:123px; height:123px; border-radius:0; display:block }
+    @media(max-width:680px),(pointer:coarse) { .bell-mobile .bell-qr { display:none } }
     .bell-story .text-link { padding:5px 0 }
     .bell-story .bell-note { font-size:.88em; line-height:1.7; color:var(--muted) }
     @media(max-width:980px) {
@@ -195,12 +200,19 @@
               <p data-readable-paragraph="" data-ja="学会や卒業研究の発表で、経過時間を大きく表示できるタイマーです。3つの時刻を設定すると、ベルが順に1回、2回、3回と鳴り、数字の色も黒から青、オレンジ、赤へと変わります。" data-en="Bell displays elapsed time in large digits for conference talks and student presentations. Set three cues. The bell rings once, twice, then three times as the digits change from black to blue, orange and red.">学会や卒業研究の発表で、経過時間を大きく表示できるタイマーです。3つの時刻を設定すると、ベルが順に1回、2回、3回と鳴り、数字の色も黒から青、オレンジ、赤へと変わります。</p>
               <p class="bell-note"><span data-ja="Bellは、Ichiro Maruta氏のプレゼンタイマー「" data-en="Bell was developed with reference to ">Bellは、Ichiro Maruta氏のプレゼンタイマー「</span><a href="https://github.com/maruta/timekeeper" target="_blank" rel="noopener noreferrer" style="color:var(--blue);text-decoration:underline;text-underline-offset:.18em;white-space:nowrap">Time Keeper</a><span data-ja="」を参考に作成しました。ベル音は、同アプリの録音を調整して使用しています。" data-en=", a presentation timer by Ichiro Maruta. Bell uses adapted versions of its original bell recordings.">」を参考に作成しました。ベル音は、同アプリの録音を調整して使用しています。</span></p>
               <p class="bell-note" data-ja="本アプリはChatGPT Proで製作しました。ご利用は自己責任でお願いいたします。" data-en="This app was built with ChatGPT Pro. Please use it at your own risk.">本アプリはChatGPT Proで製作しました。ご利用は自己責任でお願いいたします。</p>
+              <div class="bell-mobile">
+                <div>
+                  <a class="button" href="bell/" target="_blank" rel="noopener" data-ja="スマホ版を開く" data-en="Open Bell for mobile">スマホ版を開く</a>
+                  <p class="bell-note" data-ja="iPhoneはSafari、AndroidはChromeで開き、ホーム画面に追加できます。計測中は画面をロックせず、Bellを表示したままにしてください。" data-en="Open in Safari on iPhone or Chrome on Android and add Bell to your home screen. Keep Bell visible and your screen unlocked while timing.">iPhoneはSafari、AndroidはChromeで開き、ホーム画面に追加できます。計測中は画面をロックせず、Bellを表示したままにしてください。</p>
+                </div>
+                <a class="bell-qr" href="bell/" target="_blank" rel="noopener"><img src="bell/qr.svg" loading="lazy" width="123" height="123" alt="スマホ版Bellを開くQRコード" data-alt-en="QR code for Bell on mobile"></a>
+              </div>
               <div class="download-links">
-                <a class="button" href="Bell.html" target="_blank" rel="noopener" data-ja="Bellを開く ↗" data-en="Open Bell ↗">Bellを開く ↗</a>
+                <a class="button outline" href="Bell.html" target="_blank" rel="noopener" data-ja="PC版を開く" data-en="Open Bell for desktop">PC版を開く</a>
                 <a class="text-link" href="Bell.html" download="Bell.html" data-ja="HTML版を保存（2.6 MB）↓" data-en="Save HTML (2.6 MB) ↓">HTML版を保存（2.6 MB）↓</a>
                 <a class="text-link" href="Bell-Windows.zip" download="Bell-Windows.zip" data-ja="Windows版（ZIP・2.1 MB）↓" data-en="Windows (ZIP, 2.1 MB) ↓">Windows版（ZIP・2.1 MB）↓</a>
               </div>
-              <p class="bell-note" data-ja="どちらも保存後はオフラインで使えます。HTML版はブラウザーで開いてください。Windows版はZIPをすべて展開し、Bell.exeを起動します。警告が出た場合は、同じフォルダーのBell.htmlを開いてください。" data-en="Both downloads work offline. Open the HTML file in your browser. On Windows, extract the ZIP and run Bell.exe. If Windows displays a warning, open Bell.html in the same folder instead.">どちらも保存後はオフラインで使えます。HTML版はブラウザーで開いてください。Windows版はZIPをすべて展開し、Bell.exeを起動します。警告が出た場合は、同じフォルダーのBell.htmlを開いてください。</p>
+              <p class="bell-note" data-ja="HTML版とWindows版は保存後にオフラインで使えます。HTML版はブラウザーで開いてください。Windows版はZIPをすべて展開し、Bell.exeを起動します。警告が出た場合は、同じフォルダーのBell.htmlを開いてください。" data-en="Both downloads work offline. Open the HTML file in your browser. On Windows, extract the ZIP and run Bell.exe. If Windows displays a warning, open Bell.html in the same folder instead.">HTML版とWindows版は保存後にオフラインで使えます。HTML版はブラウザーで開いてください。Windows版はZIPをすべて展開し、Bell.exeを起動します。警告が出た場合は、同じフォルダーのBell.htmlを開いてください。</p>
             </div>
           </div>
         </details>
@@ -265,7 +277,6 @@
           <summary><time datetime="2026-12-20">2026.12.20</time><span id="itsuni-news-title" data-nosnippet data-ja="日程調整アプリ「Itsuni」を公開" data-en="Itsuni scheduling app now available">日程調整アプリ「Itsuni」を公開</span><svg class="icon chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
           <div class="story" data-nosnippet>
             <p data-readable-paragraph="" data-ja="ゼミや打ち合わせの日程を、登録やログインなしで調整できます。時間表をなぞって候補を選び、参加者に回答用URLを送ると、みんなの空き時間を一覧で確認できます。" data-en="Schedule seminars and meetings without signing up or logging in. Drag across the timetable to select possible times, then share the response link to see when everyone is available.">ゼミや打ち合わせの日程を、登録やログインなしで調整できます。時間表をなぞって候補を選び、参加者に回答用URLを送ると、みんなの空き時間を一覧で確認できます。</p>
-            <p data-readable-paragraph=""><span data-ja="Itsuniは、サービスを終了したスケジュール調整ツール「トントン」を参考に開発しました。" data-en="Itsuni was inspired by Tonton (トントン), a now-discontinued scheduling tool.">Itsuniは、サービスを終了したスケジュール調整ツール「トントン」を参考に開発しました。</span><br><small style="color:var(--muted);font-size:.9em" data-ja="ChatGPT Proで制作しました。ご利用は自己責任でお願いいたします。" data-en="Built with ChatGPT Pro. Please use at your own risk.">ChatGPT Proで制作しました。ご利用は自己責任でお願いいたします。</small></p>
             <p><a class="text-link" href="https://itsuni.quatro57.chatgpt.site/" target="_blank" rel="nofollow noopener noreferrer"><span style="overflow-wrap:anywhere">https://itsuni.quatro57.chatgpt.site/</span><span aria-hidden="true">↗</span></a></p>
           </div>
         </details>
