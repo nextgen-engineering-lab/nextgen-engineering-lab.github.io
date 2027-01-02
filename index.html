@@ -4,23 +4,82 @@
   <meta name="msvalidate.01" content="1A0EC07AFE06898D614776C8423B08BF" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>次世代工学研究室｜三条市立大学 工学部</title>
-  <meta name="description" content="三条市立大学 工学部 佐藤敦の次世代工学研究室。AIと機械工学を組み合わせ、四足歩行ロボット、ドローンの音響定位、レーザ加工を研究しています。研究業績・研究室見学・共同研究のご案内。">
+  <title>三条市立大学 次世代工学研究室｜佐藤 敦</title>
+  <meta name="description" content="三条市立大学 工学部の佐藤 敦が担当する次世代工学研究室です。AIと機械工学を組み合わせ、四足歩行ロボット、ドローンの音源定位、レーザ加工を研究しています。研究業績や卒業研究の紹介、研究室見学・共同研究のご案内を掲載しています。">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://nextgen-engineering-lab.github.io/">
   <link rel="icon" href="assets/lab-logo.png" type="image/png">
-  <meta property="og:title" content="次世代工学研究室｜三条市立大学 工学部">
-  <meta property="og:description" content="ありふれたものを、驚きに変える。AIと機械工学で、ロボット・ドローン・レーザ加工の可能性を探ります。">
+  <meta property="og:title" content="三条市立大学 次世代工学研究室｜佐藤 敦">
+  <meta property="og:description" content="三条市立大学 工学部の佐藤 敦が担当する次世代工学研究室です。AIと機械工学を組み合わせ、四足歩行ロボット、ドローンの音源定位、レーザ加工を研究しています。研究業績や卒業研究の紹介、研究室見学・共同研究のご案内を掲載しています。">
   <meta property="og:image" content="https://nextgen-engineering-lab.github.io/assets/video/pupper-v3.jpg?v=8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="次世代工学研究室">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "次世代工学研究室",
-    "alternateName": ["三条市立大学 次世代工学研究室", "Next-Generation Engineering Lab"],
-    "url": "https://nextgen-engineering-lab.github.io/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://nextgen-engineering-lab.github.io/#website",
+        "url": "https://nextgen-engineering-lab.github.io/",
+        "name": "次世代工学研究室",
+        "alternateName": [
+          "三条市立大学 次世代工学研究室",
+          "Next-Generation Engineering Lab"
+        ],
+        "publisher": {
+          "@id": "https://nextgen-engineering-lab.github.io/#lab"
+        },
+        "inLanguage": [
+          "ja",
+          "en"
+        ]
+      },
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://nextgen-engineering-lab.github.io/#lab",
+        "name": "次世代工学研究室",
+        "alternateName": "Next-Generation Engineering Laboratory",
+        "url": "https://nextgen-engineering-lab.github.io/",
+        "logo": "https://nextgen-engineering-lab.github.io/assets/lab-logo.png",
+        "parentOrganization": {
+          "@id": "https://www.sanjo-u.ac.jp/#university"
+        },
+        "member": {
+          "@id": "https://nextgen-engineering-lab.github.io/members.html#faculty"
+        }
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "@id": "https://www.sanjo-u.ac.jp/#university",
+        "name": "三条市立大学",
+        "alternateName": "Sanjo City University",
+        "url": "https://www.sanjo-u.ac.jp/"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://nextgen-engineering-lab.github.io/members.html#faculty",
+        "name": "佐藤 敦",
+        "familyName": "佐藤",
+        "givenName": "敦",
+        "alternateName": [
+          "佐藤敦",
+          "Atsushi Sato"
+        ],
+        "jobTitle": "助教",
+        "url": "https://nextgen-engineering-lab.github.io/members.html#faculty",
+        "worksFor": {
+          "@id": "https://www.sanjo-u.ac.jp/#university"
+        },
+        "memberOf": {
+          "@id": "https://nextgen-engineering-lab.github.io/#lab"
+        },
+        "sameAs": [
+          "https://www.sanjo-u.ac.jp/faculty/sato-atsushi/",
+          "https://researchmap.jp/sato-atsushi"
+        ]
+      }
+    ]
   }
   </script>
   <meta property="og:url" content="https://nextgen-engineering-lab.github.io/">
@@ -191,6 +250,13 @@
     @media (max-width:580px) {
       .student-call p { font-size:clamp(.8rem,3.71vw,.96rem) }
     }
+    #ai-director ruby { white-space:nowrap; ruby-position:over; ruby-align:space-around }
+    #ai-director rt { font-size:clamp(13px,.27em,20px); font-weight:500; letter-spacing:.08em; color:var(--muted) }
+    #ai-director ruby:lang(en) { display:inline }
+    #ai-director rt:lang(en) { display:none }
+    .site-footer .faculty-mail { display:flex; align-items:center; flex-wrap:wrap; gap:2px 12px; font-size:.875rem }
+    .site-footer .faculty-mail [data-email] { margin-top:0 }
+    .site-footer .faculty-mail a:first-child { font-weight:500 }
   </style>
   <link rel="stylesheet" href="assets/lab.css?v=20261220-1">
   <script defer src="assets/config.js?v=20261008-3"></script>
@@ -202,7 +268,7 @@
   <a class="skip" href="#main"><span data-ja="本文へ移動" data-en="Skip to content">本文へ移動</span></a>
   <header class="site-header">
     <div class="mast wrap">
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="assets/lab-logo.png" width="662" height="507" alt="">
         <span><span class="uni" data-ja="三条市立大学 工学部" data-en="Sanjo City University">三条市立大学 工学部</span><span class="lab-name" data-ja="次世代工学研究室" data-en="Next-Generation Engineering Lab">次世代工学研究室</span></span>
       </a>
@@ -217,7 +283,7 @@
         <a href="publications.html"><span data-ja="研究業績" data-en="Publications">研究業績</span></a>
         <a href="students.html"><span data-ja="学生の皆さんへ" data-en="For students">学生の皆さんへ</span></a>
         <a href="contact.html"><span data-ja="お問い合わせ" data-en="Contact">お問い合わせ</span></a>
-        <a class="mobile-news" href="index.html#news"><span data-ja="お知らせ" data-en="News">お知らせ</span></a>
+        <a class="mobile-news" href="./#news"><span data-ja="お知らせ" data-en="News">お知らせ</span></a>
       </nav>
     </div>
   </header>
@@ -279,7 +345,7 @@
       </div>
         <div class="director-copy">
           <p class="role"><span data-ja="AI研究室長" data-en="Virtual Lab Director">AI研究室長</span></p>
-          <h2 id="director-title"><span data-ja="道真" data-en="Michizane">道真</span></h2>
+          <h2 id="director-title"><ruby><span data-ja="道真" data-en="Michizane">道真</span><rt>みちざね</rt></ruby></h2>
           <p class="director-about"><span data-en="An AI partner for exploring research ideas." data-ja="研究のアイデアを、一緒に考える。">研究のアイデアを、一緒に考える。</span></p>
           <div class="actions">
             <a class="explore" href="members.html#ai-director"><span data-ja="詳しく見る" data-en="Learn more">詳しく見る</span></a>
@@ -548,12 +614,15 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-main">
-        <div><a class="brand" href="index.html">
+        <div><a class="brand" href="./">
         <img src="assets/lab-logo.png" width="662" height="507" alt="">
         <span><span class="uni" data-ja="三条市立大学 工学部" data-en="Sanjo City University">三条市立大学 工学部</span><span class="lab-name" data-ja="次世代工学研究室" data-en="Next-Generation Engineering Lab">次世代工学研究室</span></span>
       </a>
           <p class="contact-address" data-ja="〒955-0091 新潟県三条市上須頃5002番地5" data-en="5002-5 Kamisugoro, Sanjo, Niigata 955-0091, Japan">〒955-0091 新潟県三条市上須頃5002番地5</p>
-          <a data-email href="mailto:sato.atsushi@sanjo-u.ac.jp">sato.atsushi@sanjo-u.ac.jp</a>
+          <div class="faculty-mail">
+            <a href="members.html#faculty"><span data-ja="佐藤 敦" data-en="Atsushi Sato">佐藤 敦</span></a>
+            <a data-email href="mailto:sato.atsushi@sanjo-u.ac.jp">sato.atsushi@sanjo-u.ac.jp</a>
+          </div>
         </div>
         <nav aria-label="サイトマップ" class="footer-nav">
           <a href="research.html"><span data-ja="研究内容" data-en="Research">研究内容</span></a>
@@ -561,7 +630,7 @@
         <a href="publications.html"><span data-ja="研究業績" data-en="Publications">研究業績</span></a>
         <a href="students.html"><span data-ja="学生の皆さんへ" data-en="For students">学生の皆さんへ</span></a>
         <a href="contact.html"><span data-ja="お問い合わせ" data-en="Contact">お問い合わせ</span></a>
-          <a href="index.html#news"><span data-ja="お知らせ" data-en="News">お知らせ</span></a>
+          <a href="./#news"><span data-ja="お知らせ" data-en="News">お知らせ</span></a>
           <a data-booking href="https://cal.com/佐藤敦-u9lood/reservation"><span data-ja="Web予約" data-en="Book">Web予約</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           <a href="https://www.sanjo-u.ac.jp/"><span data-ja="三条市立大学" data-en="Sanjo City University">三条市立大学</span><svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </nav>
